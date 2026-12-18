@@ -14,6 +14,7 @@
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="profile" />
   <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:site_name" content="Cường ThếThôi (NeoC)" />
   <meta property="og:title" content="Cường ThếThôi (NeoC) — Thiết kế, AI, KeepDriveNeo &amp; SweepNeo" />
   <meta property="og:description" content="Blog AI &amp; Công nghệ thực chiến, Portfolio Thiết kế, phần mềm KeepDriveNeo &amp; SweepNeo (Win/Mac) và hệ thống kênh video chính chủ." />
@@ -37,7 +38,7 @@
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://bio.cuongthethoi.com/",
-    "inLanguage": "vi-VN",
+    "inLanguage": ["vi-VN", "en", "ja", "ko", "zh-CN", "fr", "de", "es"],
     "mainEntity": {
       "@type": "Person",
       "name": "Cường ThếThôi",
@@ -68,7 +69,7 @@
       --bg: #14100d;
       --bg-elevated: #1e1813;
       --bg-elevated-hover: #261f18;
-      --bg-glass: rgba(30, 24, 19, 0.78);
+      --bg-glass: rgba(30, 24, 19, 0.84);
       --text: #f5efe6;
       --text-secondary: #cbbda9;
       --text-muted: #988875;
@@ -85,15 +86,15 @@
       --shadow-hover: 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 168, 95, 0.28);
       --radius-md: 16px;
       --radius-lg: 22px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', sans-serif;
     }
 
     [data-theme="light"] {
       --bg: #faf7f2;
       --bg-elevated: #fffdf9;
       --bg-elevated-hover: #fffaf0;
-      --bg-glass: rgba(255, 253, 249, 0.86);
+      --bg-glass: rgba(255, 253, 249, 0.92);
       --text: #2b2118;
       --text-secondary: #5c4d3f;
       --text-muted: #857565;
@@ -148,8 +149,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 18px;
+      position: relative;
+      z-index: 40;
     }
     .domain-pill {
       display: inline-flex;
@@ -164,10 +167,17 @@
       color: var(--text-secondary);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+      min-width: 0;
+    }
+    .domain-pill span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .status-dot {
       width: 7px;
       height: 7px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: var(--gold);
       box-shadow: 0 0 8px var(--gold);
@@ -175,11 +185,12 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-shrink: 0;
     }
     .icon-action {
       height: 36px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-glass);
@@ -195,13 +206,134 @@
       transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
     .icon-action.is-square { width: 36px; padding: 0; }
-    .icon-action:hover {
+    .icon-action:hover,
+    .icon-action[aria-expanded="true"] {
       border-color: var(--border-hover);
       color: var(--gold-bright);
       background: var(--gold-soft);
       transform: translateY(-1px);
     }
-    [data-theme="light"] .icon-action:hover { color: var(--gold); }
+    [data-theme="light"] .icon-action:hover,
+    [data-theme="light"] .icon-action[aria-expanded="true"] { color: var(--gold); }
+
+    /* Language Switcher Dropdown */
+    .lang-wrap {
+      position: relative;
+    }
+    .lang-btn {
+      padding: 0 10px;
+      gap: 5px;
+    }
+    .lang-caret {
+      font-size: 10px;
+      opacity: 0.8;
+      transition: transform 0.2s ease;
+    }
+    .lang-btn[aria-expanded="true"] .lang-caret {
+      transform: rotate(180deg);
+    }
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 230px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 60;
+      animation: dropIn 0.16s ease-out;
+    }
+    [data-theme="light"] .lang-menu {
+      box-shadow: 0 16px 36px rgba(43, 33, 24, 0.16);
+    }
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .lang-menu-head {
+      padding: 5px 10px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .lang-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-opt:hover {
+      background: var(--gold-soft);
+      color: var(--text);
+    }
+    .lang-opt.is-active {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    [data-theme="light"] .lang-opt.is-active { color: var(--gold); }
+    .lang-opt-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-code {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(212, 168, 95, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+    .lang-check {
+      font-size: 12px;
+      color: var(--gold-bright);
+      opacity: 0;
+    }
+    [data-theme="light"] .lang-check { color: var(--gold); }
+    .lang-opt.is-active .lang-check { opacity: 1; }
+    .lang-divider {
+      height: 1px;
+      margin: 5px 6px;
+      background: var(--border);
+    }
+    .lang-more {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+      transition: background-color 0.15s ease;
+    }
+    .lang-more:hover {
+      background: var(--gold-soft);
+    }
 
     /* Profile Header */
     .profile-hero {
@@ -430,7 +562,6 @@
       background: rgba(212, 168, 95, 0.18);
     }
 
-    /* Subtle brand tint accents for video/support icons without white-box clash */
     .card-icon.is-yt { color: #f87171; background: rgba(239, 68, 68, 0.11); border-color: rgba(239, 68, 68, 0.24); }
     [data-theme="light"] .card-icon.is-yt { color: #dc2626; }
     .card-icon.is-msg { color: #60a5fa; background: rgba(59, 130, 246, 0.11); border-color: rgba(59, 130, 246, 0.24); }
@@ -605,6 +736,7 @@
 
     @media (max-width: 480px) {
       .page-wrap { padding: 14px 14px 40px; }
+      .domain-pill { padding: 6px 10px; font-size: 12px; }
       .link-card { padding: 12px 13px; gap: 12px; }
       .card-icon { width: 40px; height: 40px; border-radius: 11px; }
       .card-title { font-size: 14.5px; }
@@ -623,9 +755,59 @@
         <span>bio.cuongthethoi.com</span>
       </div>
       <div class="top-actions">
+        <!-- Language Switcher -->
+        <div class="lang-wrap">
+          <button class="icon-action lang-btn" id="btnLang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" title="Language / Ngôn ngữ">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langLabel">VI</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="lang-menu" id="langMenu" role="menu" hidden>
+            <div class="lang-menu-head" data-i18n="langMenuTitle">Chọn ngôn ngữ</div>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="vi">
+              <span class="lang-opt-left"><span class="lang-code">VI</span><span>Tiếng Việt</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="en">
+              <span class="lang-opt-left"><span class="lang-code">EN</span><span>English</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja">
+              <span class="lang-opt-left"><span class="lang-code">JA</span><span>日本語</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko">
+              <span class="lang-opt-left"><span class="lang-code">KO</span><span>한국어</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh">
+              <span class="lang-opt-left"><span class="lang-code">ZH</span><span>中文 (简体)</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="fr">
+              <span class="lang-opt-left"><span class="lang-code">FR</span><span>Français</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="de">
+              <span class="lang-opt-left"><span class="lang-code">DE</span><span>Deutsch</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang="es">
+              <span class="lang-opt-left"><span class="lang-code">ES</span><span>Español</span></span>
+              <span class="lang-check" aria-hidden="true">✓</span>
+            </button>
+            <div class="lang-divider" role="separator"></div>
+            <a class="lang-more" href="https://translate.google.com/translate?sl=en&amp;tl=auto&amp;u=https://bio.cuongthethoi.com/?lang=en" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="langMore">Ngôn ngữ khác (Google Dịch)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
         <button class="icon-action is-share" id="btnShare" type="button" aria-label="Sao chép liên kết trang này" title="Sao chép liên kết">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span class="share-lbl">Chia sẻ</span>
+          <span class="share-lbl" data-i18n="share">Chia sẻ</span>
         </button>
         <button class="icon-action is-square" id="btnTheme" type="button" aria-label="Đổi chế độ Sáng hoặc Tối" title="Chuyển Sáng / Tối">◐</button>
       </div>
@@ -646,30 +828,30 @@
           <span class="neoc-tag">NeoC</span>
         </div>
 
-        <p class="profile-bio">Thiết kế · AI &amp; Công nghệ thực chiến · Tác giả KeepDriveNeo &amp; SweepNeo</p>
-        <p class="profile-slogan">“Sống hết mình... Đến khi... Mình hết sức”</p>
+        <p class="profile-bio" data-i18n="bio">Thiết kế · AI &amp; Công nghệ thực chiến · Tác giả KeepDriveNeo &amp; SweepNeo</p>
+        <p class="profile-slogan" data-i18n="slogan">“Sống hết mình... Đến khi... Mình hết sức”</p>
 
         <!-- 7 Social Icons -->
         <nav class="social-row" aria-label="Mạng xã hội chính thức">
-          <a class="social-btn" href="https://www.facebook.com/TrangViCaZo/" target="_blank" rel="noopener noreferrer" aria-label="Facebook cá nhân" title="Facebook">
+          <a class="social-btn" href="https://www.facebook.com/TrangViCaZo/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
           </a>
-          <a class="social-btn" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin Messenger" title="Messenger">
+          <a class="social-btn" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer" aria-label="Messenger" title="Messenger">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.003 12.463-2.546-2.716-4.969 2.716 5.466-5.802 2.609 2.716 4.906-2.716-5.466 5.802z"/></svg>
           </a>
-          <a class="social-btn" href="https://www.instagram.com/trangvicazo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram trangvicazo" title="Instagram">
+          <a class="social-btn" href="https://www.instagram.com/trangvicazo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
-          <a class="social-btn" href="https://www.threads.com/@trangvicazo" target="_blank" rel="noopener noreferrer" aria-label="Threads trangvicazo" title="Threads">
+          <a class="social-btn" href="https://www.threads.com/@trangvicazo" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
           </a>
-          <a class="social-btn" href="https://www.youtube.com/@cuongthethoi" target="_blank" rel="noopener noreferrer" aria-label="YouTube Cường ThếThôi" title="YouTube">
+          <a class="social-btn" href="https://www.youtube.com/@cuongthethoi" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a2.997 2.997 0 0 0-2.11-2.12C19.526 3.56 12 3.56 12 3.56s-7.526 0-9.388.506a2.997 2.997 0 0 0-2.11 2.12C0 8.057 0 12 0 12s0 3.943.502 5.814a2.997 2.997 0 0 0 2.11 2.12c1.862.506 9.388.506 9.388.506s7.526 0 9.388-.506a2.997 2.997 0 0 0 2.11-2.12C24 15.943 24 12 24 12s0-3.943-.502-5.814zM9.6 15.6V8.4L15.84 12 9.6 15.6z"/></svg>
           </a>
-          <a class="social-btn" href="https://www.tiktok.com/@cuongthethoi2568" target="_blank" rel="noopener noreferrer" aria-label="TikTok Cường ThếThôi" title="TikTok">
+          <a class="social-btn" href="https://www.tiktok.com/@cuongthethoi2568" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           </a>
-          <a class="social-btn" href="https://github.com/cuongneo" target="_blank" rel="noopener noreferrer" aria-label="GitHub cuongneo" title="GitHub">
+          <a class="social-btn" href="https://github.com/cuongneo" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
         </nav>
@@ -678,7 +860,7 @@
       <!-- Group 1: Website & Phần mềm -->
       <section class="link-section" aria-labelledby="sec-products">
         <div class="section-head">
-          <h2 class="section-title" id="sec-products">Website &amp; Phần mềm</h2>
+          <h2 class="section-title" id="sec-products" data-i18n="secProducts">Website &amp; Phần mềm</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
 
@@ -689,10 +871,10 @@
             </span>
             <span class="card-content">
               <span class="card-title-row">
-                <span class="card-title">Blog Cường ThếThôi</span>
-                <span class="card-badge">Trang chính</span>
+                <span class="card-title" data-i18n="blogTitle">Blog Cường ThếThôi</span>
+                <span class="card-badge" data-i18n="blogBadge">Trang chính</span>
               </span>
-              <span class="card-sub">Chia sẻ AI, Công nghệ &amp; Thủ thuật thực chiến</span>
+              <span class="card-sub" data-i18n="blogSub">Chia sẻ AI, Công nghệ &amp; Thủ thuật thực chiến</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -703,10 +885,10 @@
             </span>
             <span class="card-content">
               <span class="card-title-row">
-                <span class="card-title">Portfolio Thiết kế (NEO-C-VISUAL)</span>
-                <span class="card-badge">Hợp tác</span>
+                <span class="card-title" data-i18n="portTitle">Portfolio Thiết kế (NEO-C-VISUAL)</span>
+                <span class="card-badge" data-i18n="portBadge">Hợp tác</span>
               </span>
-              <span class="card-sub">Thiết kế đồ họa quảng cáo, ấn phẩm &amp; báo giá</span>
+              <span class="card-sub" data-i18n="portSub">Thiết kế đồ họa quảng cáo, ấn phẩm &amp; báo giá</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -720,7 +902,7 @@
                 <span class="card-title">KeepDriveNeo</span>
                 <span class="card-badge">Win · Mac</span>
               </span>
-              <span class="card-sub">Đồng bộ &amp; chuyển dữ liệu Google Drive / OneDrive</span>
+              <span class="card-sub" data-i18n="kdSub">Đồng bộ &amp; chuyển dữ liệu Google Drive / OneDrive</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -732,9 +914,9 @@
             <span class="card-content">
               <span class="card-title-row">
                 <span class="card-title">SweepNeo</span>
-                <span class="card-badge is-new">Mới · Win &amp; Mac</span>
+                <span class="card-badge is-new" data-i18n="sweepBadge">Mới · Win &amp; Mac</span>
               </span>
-              <span class="card-sub">Dọn dẹp ổ đĩa an toàn, minh bạch, không quảng cáo</span>
+              <span class="card-sub" data-i18n="sweepSub">Dọn dẹp ổ đĩa an toàn, minh bạch, không quảng cáo</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -744,7 +926,7 @@
       <!-- Group 2: Hệ thống Kênh Video -->
       <section class="link-section" aria-labelledby="sec-channels">
         <div class="section-head">
-          <h2 class="section-title" id="sec-channels">Hệ thống Kênh Video</h2>
+          <h2 class="section-title" id="sec-channels" data-i18n="secChannels">Hệ thống Kênh Video</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
 
@@ -757,7 +939,7 @@
               <span class="card-title-row">
                 <span class="card-title">YouTube Cường ThếThôi</span>
               </span>
-              <span class="card-sub">AI, Công nghệ, Phần mềm &amp; Đời sống</span>
+              <span class="card-sub" data-i18n="ytSub">AI, Công nghệ, Phần mềm &amp; Đời sống</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -770,7 +952,7 @@
               <span class="card-title-row">
                 <span class="card-title">TikTok Cường ThếThôi</span>
               </span>
-              <span class="card-sub">Mẹo công nghệ &amp; AI ngắn gọn dễ làm ngay</span>
+              <span class="card-sub" data-i18n="ttSub">Mẹo công nghệ &amp; AI ngắn gọn dễ làm ngay</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -784,7 +966,7 @@
                 <span class="card-title">Vietnam Road</span>
                 <span class="card-badge">4K POV</span>
               </span>
-              <span class="card-sub">4K Motorbike POV &amp; nhịp sống đường phố Việt Nam</span>
+              <span class="card-sub" data-i18n="vnrSub">4K Motorbike POV &amp; nhịp sống đường phố Việt Nam</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -798,7 +980,7 @@
                 <span class="card-title">Bàn Tròn Cơm Nhà</span>
                 <span class="card-badge">TikTok</span>
               </span>
-              <span class="card-sub">Bữa cơm gia đình ấm cúng mỗi ngày</span>
+              <span class="card-sub" data-i18n="btcnSub">Bữa cơm gia đình ấm cúng mỗi ngày</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -808,7 +990,7 @@
       <!-- Group 3: Liên hệ & Ủng hộ -->
       <section class="link-section" aria-labelledby="sec-contact">
         <div class="section-head">
-          <h2 class="section-title" id="sec-contact">Liên hệ &amp; Ủng hộ</h2>
+          <h2 class="section-title" id="sec-contact" data-i18n="secContact">Liên hệ &amp; Ủng hộ</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
 
@@ -819,9 +1001,9 @@
             </span>
             <span class="card-content">
               <span class="card-title-row">
-                <span class="card-title">Nhắn tin Messenger</span>
+                <span class="card-title" data-i18n="msgTitle">Nhắn tin Messenger</span>
               </span>
-              <span class="card-sub">Hợp tác thiết kế, công việc &amp; trao đổi trực tiếp</span>
+              <span class="card-sub" data-i18n="msgSub">Hợp tác thiết kế, công việc &amp; trao đổi trực tiếp</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -832,10 +1014,10 @@
             </span>
             <span class="card-content">
               <span class="card-title-row">
-                <span class="card-title">Ủng hộ nhanh qua QR Ngân hàng</span>
-                <span class="card-badge">Quét mã</span>
+                <span class="card-title" data-i18n="qrTitle">Ủng hộ nhanh qua QR Ngân hàng</span>
+                <span class="card-badge" data-i18n="qrBadge">Quét mã</span>
               </span>
-              <span class="card-sub">Mở mã QR ngay trên trang · Cảm ơn bạn đồng hành</span>
+              <span class="card-sub" data-i18n="qrSub">Mở mã QR ngay trên trang · Cảm ơn bạn đồng hành</span>
             </span>
             <span class="card-arrow" aria-hidden="true">↗</span>
           </button>
@@ -846,9 +1028,9 @@
             </span>
             <span class="card-content">
               <span class="card-title-row">
-                <span class="card-title">Mời NeoC ly cà phê</span>
+                <span class="card-title" data-i18n="bmcTitle">Mời NeoC ly cà phê</span>
               </span>
-              <span class="card-sub">Buy Me a Coffee · Ủng hộ duy trì blog &amp; phần mềm miễn phí</span>
+              <span class="card-sub" data-i18n="bmcSub">Buy Me a Coffee · Ủng hộ duy trì blog &amp; phần mềm miễn phí</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -859,7 +1041,7 @@
             </span>
             <span class="card-content">
               <span class="card-title-row">
-                <span class="card-title">Ủng hộ qua PayPal</span>
+                <span class="card-title" data-i18n="ppTitle">Ủng hộ qua PayPal</span>
               </span>
               <span class="card-sub">paypal.me/cuongneo</span>
             </span>
@@ -870,7 +1052,7 @@
     </main>
 
     <footer class="bio-footer">
-      <div>© 2026 <strong>Cường ThếThôi (NeoC)</strong> · Thuộc hệ sinh thái <a href="https://www.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">cuongthethoi.com</a></div>
+      <div>© 2026 <strong>Cường ThếThôi (NeoC)</strong> · <span data-i18n="footerPart">Thuộc hệ sinh thái</span> <a href="https://www.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">cuongthethoi.com</a></div>
     </footer>
   </div>
 
@@ -878,13 +1060,13 @@
   <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <span class="modal-title" id="qrModalTitle">☕ Ủng hộ tác giả (NeoC)</span>
+        <span class="modal-title" id="qrModalTitle" data-i18n="qrModalTitle">☕ Ủng hộ tác giả (NeoC)</span>
         <button class="icon-action is-square" id="btnCloseQr" type="button" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-qr">
         <img src="https://lh3.googleusercontent.com/pw/AP1GczNXLxmFpmQYUFaGauIZCNVhz_i9e_oNoq1asPp8AkE8BU_AOcy_UE6cUD58kdXJNlV7dX0mPnV7iruWcDTdj1Iwf2IQu7u2fQGz9lFQqe59XtdrDrbT=w480" alt="Mã QR ủng hộ Cường ThếThôi" loading="lazy" />
       </div>
-      <p class="modal-note">Cảm ơn bạn đã ủng hộ để NeoC tiếp tục chia sẻ kiến thức AI, thủ thuật &amp; phần mềm miễn phí!</p>
+      <p class="modal-note" data-i18n="qrModalNote">Cảm ơn bạn đã ủng hộ để NeoC tiếp tục chia sẻ kiến thức AI, thủ thuật &amp; phần mềm miễn phí!</p>
     </div>
   </div>
 
@@ -892,6 +1074,382 @@
 
   <script>
     (function () {
+      // 0. Từ điển đa ngôn ngữ chuẩn tay (8 ngôn ngữ phổ biến + mở rộng Google Dịch)
+      var I18N = {
+        vi: {
+          code: 'VI',
+          docTitle: 'Cường ThếThôi (NeoC) — Thiết kế, AI, KeepDriveNeo & SweepNeo',
+          langMenuTitle: 'Chọn ngôn ngữ',
+          langMore: 'Ngôn ngữ khác (Google Dịch)',
+          share: 'Chia sẻ',
+          copiedToast: 'Đã sao chép bio.cuongthethoi.com ✓',
+          bio: 'Thiết kế · AI & Công nghệ thực chiến · Tác giả KeepDriveNeo & SweepNeo',
+          slogan: '“Sống hết mình... Đến khi... Mình hết sức”',
+          secProducts: 'Website & Phần mềm',
+          blogTitle: 'Blog Cường ThếThôi',
+          blogBadge: 'Trang chính',
+          blogSub: 'Chia sẻ AI, Công nghệ & Thủ thuật thực chiến',
+          portTitle: 'Portfolio Thiết kế (NEO-C-VISUAL)',
+          portBadge: 'Hợp tác',
+          portSub: 'Thiết kế đồ họa quảng cáo, ấn phẩm & báo giá',
+          kdSub: 'Đồng bộ & chuyển dữ liệu Google Drive / OneDrive',
+          sweepBadge: 'Mới · Win & Mac',
+          sweepSub: 'Dọn dẹp ổ đĩa an toàn, minh bạch, không quảng cáo',
+          secChannels: 'Hệ thống Kênh Video',
+          ytSub: 'AI, Công nghệ, Phần mềm & Đời sống',
+          ttSub: 'Mẹo công nghệ & AI ngắn gọn dễ làm ngay',
+          vnrSub: '4K Motorbike POV & nhịp sống đường phố Việt Nam',
+          btcnSub: 'Bữa cơm gia đình ấm cúng mỗi ngày',
+          secContact: 'Liên hệ & Ủng hộ',
+          msgTitle: 'Nhắn tin Messenger',
+          msgSub: 'Hợp tác thiết kế, công việc & trao đổi trực tiếp',
+          qrTitle: 'Ủng hộ nhanh qua QR Ngân hàng',
+          qrBadge: 'Quét mã',
+          qrSub: 'Mở mã QR ngay trên trang · Cảm ơn bạn đồng hành',
+          bmcTitle: 'Mời NeoC ly cà phê',
+          bmcSub: 'Buy Me a Coffee · Ủng hộ duy trì blog & phần mềm miễn phí',
+          ppTitle: 'Ủng hộ qua PayPal',
+          footerPart: 'Thuộc hệ sinh thái',
+          qrModalTitle: '☕ Ủng hộ tác giả (NeoC)',
+          qrModalNote: 'Cảm ơn bạn đã ủng hộ để NeoC tiếp tục chia sẻ kiến thức AI, thủ thuật & phần mềm miễn phí!'
+        },
+        en: {
+          code: 'EN',
+          docTitle: 'Cường ThếThôi (NeoC) — Design, Practical AI, KeepDriveNeo & SweepNeo',
+          langMenuTitle: 'Select Language',
+          langMore: 'More languages (Google Translate)',
+          share: 'Share',
+          copiedToast: 'Copied bio.cuongthethoi.com ✓',
+          bio: 'Designer · Practical AI & Tech · Creator of KeepDriveNeo & SweepNeo',
+          slogan: '“Live all in... until... you’ve given it everything”',
+          secProducts: 'Websites & Software',
+          blogTitle: 'Cường ThếThôi Blog',
+          blogBadge: 'Official',
+          blogSub: 'Practical AI, Tech guides & real-world workflows',
+          portTitle: 'Design Portfolio (NEO-C-VISUAL)',
+          portBadge: 'Hire / Collab',
+          portSub: 'Commercial graphic design, print visuals & pricing',
+          kdSub: 'Sync & migrate Google Drive / OneDrive effortlessly',
+          sweepBadge: 'New · Win & Mac',
+          sweepSub: 'Safe, transparent, ad-free disk cleaner',
+          secChannels: 'Video Channels',
+          ytSub: 'AI, Tech, Software tools & daily life',
+          ttSub: 'Quick, actionable AI & tech tips',
+          vnrSub: '4K Motorbike POV & authentic street life in Vietnam',
+          btcnSub: 'Warm daily Vietnamese home-cooked family meals',
+          secContact: 'Contact & Support',
+          msgTitle: 'Chat on Messenger',
+          msgSub: 'Design inquiries, collaborations & direct messages',
+          qrTitle: 'Quick Support via VietQR Bank',
+          qrBadge: 'Scan QR',
+          qrSub: 'Open bank QR code right here (Vietnam banks)',
+          bmcTitle: 'Buy NeoC a Coffee',
+          bmcSub: 'Buy Me a Coffee · Support free software & blog',
+          ppTitle: 'Support via PayPal',
+          footerPart: 'Part of the',
+          qrModalTitle: '☕ Support the Creator (NeoC)',
+          qrModalNote: 'Thank you for supporting NeoC to keep sharing practical AI guides and free software!'
+        },
+        ja: {
+          code: 'JA',
+          docTitle: 'Cường ThếThôi (NeoC) — デザイン・AI・KeepDriveNeo・SweepNeo',
+          langMenuTitle: '言語を選択',
+          langMore: 'その他の言語（Google 翻訳）',
+          share: '共有',
+          copiedToast: 'リンクをコピーしました ✓',
+          bio: 'デザイナー · 実践AI＆テクノロジー · KeepDriveNeo & SweepNeo 開発者',
+          slogan: '「全力で生きる…力尽きるその日まで」',
+          secProducts: 'ウェブサイト＆ソフトウェア',
+          blogTitle: 'Cường ThếThôi ブログ',
+          blogBadge: '公式',
+          blogSub: '実践的なAI・テクノロジー解説とノウハウ',
+          portTitle: 'デザインポートフォリオ (NEO-C-VISUAL)',
+          portBadge: 'お仕事依頼',
+          portSub: '広告デザイン・印刷物制作・お見積り',
+          kdSub: 'Google Drive / OneDrive の同期・データ移行ツール',
+          sweepBadge: '新作 · Win & Mac',
+          sweepSub: '安全・透明・広告なしのディスククリーンアップ',
+          secChannels: '動画チャンネル',
+          ytSub: 'AI・テクノロジー・便利ソフト＆日常',
+          ttSub: 'すぐ使えるAI＆テックの時短テクニック',
+          vnrSub: 'ベトナムの街並みを走る 4K バイク POV 映像',
+          btcnSub: 'ベトナムの温かい家庭料理の食卓',
+          secContact: 'お問い合わせ＆応援',
+          msgTitle: 'Messenger で連絡',
+          msgSub: 'デザインのご依頼・コラボ・直接メッセージ',
+          qrTitle: '銀行 QR コードで応援 (VietQR)',
+          qrBadge: 'QR表示',
+          qrSub: 'ページ内で QR コードを表示（ベトナム銀行向け）',
+          bmcTitle: 'NeoC にコーヒーを奢る',
+          bmcSub: 'Buy Me a Coffee · 無料ソフトとブログの運営支援',
+          ppTitle: 'PayPal で応援する',
+          footerPart: '公式エコシステム：',
+          qrModalTitle: '☕ クリエイターを応援 (NeoC)',
+          qrModalNote: 'ご支援ありがとうございます！今後も無料ソフトとAI情報を発信し続けます。'
+        },
+        ko: {
+          code: 'KO',
+          docTitle: 'Cường ThếThôi (NeoC) — 디자인 · 실전 AI · KeepDriveNeo · SweepNeo',
+          langMenuTitle: '언어 선택',
+          langMore: '다른 언어 (Google 번역)',
+          share: '공유',
+          copiedToast: '링크가 복사되었습니다 ✓',
+          bio: '디자이너 · 실전 AI & 테크 · KeepDriveNeo & SweepNeo 개발자',
+          slogan: '“모든 힘을 다할 때까지… 후회 없이 살자”',
+          secProducts: '웹사이트 & 소프트웨어',
+          blogTitle: 'Cường ThếThôi 블로그',
+          blogBadge: '공식',
+          blogSub: '실전 AI, 테크 팁 & 업무 자동화 노하우',
+          portTitle: '디자인 포트폴리오 (NEO-C-VISUAL)',
+          portBadge: '협업 문의',
+          portSub: '광고 그래픽 디자인, 인쇄물 & 견적 안내',
+          kdSub: 'Google Drive / OneDrive 동기화 및 데이터 이전',
+          sweepBadge: '신규 · Win & Mac',
+          sweepSub: '안전하고 투명한 무광고 디스크 정리 도구',
+          secChannels: '비디오 채널',
+          ytSub: 'AI, 테크, 소프트웨어 & 일상',
+          ttSub: '바로 써먹는 짧은 AI & 테크 꿀팁',
+          vnrSub: '베트남 거리 풍경 4K 오토바이 POV 주행 영상',
+          btcnSub: '따뜻한 베트남 가정식 밥상 이야기',
+          secContact: '문의 & 후원',
+          msgTitle: 'Messenger로 문의하기',
+          msgSub: '디자인 의뢰, 협업 및 직접 메시지',
+          qrTitle: '은행 QR로 빠르게 후원 (VietQR)',
+          qrBadge: 'QR 보기',
+          qrSub: '페이지에서 바로 QR 열기 (베트남 은행)',
+          bmcTitle: 'NeoC에게 커피 한 잔 사주기',
+          bmcSub: 'Buy Me a Coffee · 무료 소프트웨어 & 블로그 후원',
+          ppTitle: 'PayPal로 후원하기',
+          footerPart: '공식 생태계:',
+          qrModalTitle: '☕ 크리에이터 후원 (NeoC)',
+          qrModalNote: '후원해 주셔서 감사합니다! 무료 소프트웨어와 유익한 AI 정보를 계속 공유하겠습니다.'
+        },
+        zh: {
+          code: 'ZH',
+          docTitle: 'Cường ThếThôi (NeoC) — 设计 · 实战 AI · KeepDriveNeo & SweepNeo',
+          langMenuTitle: '选择语言',
+          langMore: '更多语言（Google 翻译）',
+          share: '分享',
+          copiedToast: '已复制链接 bio.cuongthethoi.com ✓',
+          bio: '设计师 · 实战 AI 与科技 · KeepDriveNeo & SweepNeo 作者',
+          slogan: '“全力以赴地生活……直到倾尽所有”',
+          secProducts: '网站与软件',
+          blogTitle: 'Cường ThếThôi 博客',
+          blogBadge: '官网',
+          blogSub: '实战 AI、科技教程与效率技巧分享',
+          portTitle: '设计作品集 (NEO-C-VISUAL)',
+          portBadge: '合作',
+          portSub: '广告平面设计、印刷物料与报价',
+          kdSub: '轻松同步与迁移 Google Drive / OneDrive 数据',
+          sweepBadge: '新品 · Win & Mac',
+          sweepSub: '安全、透明、无广告的磁盘清理工具',
+          secChannels: '视频频道',
+          ytSub: 'AI、科技、实用软件与生活',
+          ttSub: '简短实用的 AI 与科技小技巧',
+          vnrSub: '4K 摩托车第一视角 · 真实越南街头生活',
+          btcnSub: '每天温馨的越南家庭日常餐桌',
+          secContact: '联系与支持',
+          msgTitle: 'Messenger 私信联系',
+          msgSub: '设计合作、商务咨询与直接交流',
+          qrTitle: '通过银行二维码支持 (VietQR)',
+          qrBadge: '扫码',
+          qrSub: '在本页打开二维码（支持越南银行）',
+          bmcTitle: '请 NeoC 喝杯咖啡',
+          bmcSub: 'Buy Me a Coffee · 支持免费软件与博客更新',
+          ppTitle: '通过 PayPal 支持',
+          footerPart: '隶属生态',
+          qrModalTitle: '☕ 支持作者 (NeoC)',
+          qrModalNote: '感谢您的支持，让 NeoC 持续分享实用 AI 技巧与免费软件！'
+        },
+        fr: {
+          code: 'FR',
+          docTitle: 'Cường ThếThôi (NeoC) — Design, IA pratique, KeepDriveNeo & SweepNeo',
+          langMenuTitle: 'Choisir la langue',
+          langMore: 'Autres langues (Google Traduction)',
+          share: 'Partager',
+          copiedToast: 'Lien copié : bio.cuongthethoi.com ✓',
+          bio: 'Designer · IA & Tech pratique · Créateur de KeepDriveNeo & SweepNeo',
+          slogan: '« Vivre à fond... jusqu’à tout donner »',
+          secProducts: 'Sites Web & Logiciels',
+          blogTitle: 'Blog Cường ThếThôi',
+          blogBadge: 'Officiel',
+          blogSub: 'Guides IA pratique, Tech & astuces concrètes',
+          portTitle: 'Portfolio Design (NEO-C-VISUAL)',
+          portBadge: 'Collab',
+          portSub: 'Design graphique publicitaire, print & tarifs',
+          kdSub: 'Synchronisation & migration Google Drive / OneDrive',
+          sweepBadge: 'Nouveau · Win & Mac',
+          sweepSub: 'Nettoyeur de disque sûr, transparent et sans pub',
+          secChannels: 'Chaînes Vidéo',
+          ytSub: 'IA, Tech, logiciels utiles & quotidien',
+          ttSub: 'Astuces IA & tech rapides à appliquer',
+          vnrSub: 'Moto 4K POV & vie quotidienne dans les rues du Vietnam',
+          btcnSub: 'Repas familiaux vietnamiens faits maison',
+          secContact: 'Contact & Soutien',
+          msgTitle: 'Écrire sur Messenger',
+          msgSub: 'Projets design, collaborations & messages directs',
+          qrTitle: 'Soutien rapide par QR bancaire',
+          qrBadge: 'Voir QR',
+          qrSub: 'Afficher le QR VietQR sur cette page',
+          bmcTitle: 'Offrir un café à NeoC',
+          bmcSub: 'Buy Me a Coffee · Soutenir le blog & logiciels gratuits',
+          ppTitle: 'Soutenir via PayPal',
+          footerPart: 'Écosystème',
+          qrModalTitle: '☕ Soutenir le créateur (NeoC)',
+          qrModalNote: 'Merci pour votre soutien pour continuer à partager des guides IA et logiciels gratuits !'
+        },
+        de: {
+          code: 'DE',
+          docTitle: 'Cường ThếThôi (NeoC) — Design, Praxis-KI, KeepDriveNeo & SweepNeo',
+          langMenuTitle: 'Sprache wählen',
+          langMore: 'Weitere Sprachen (Google Übersetzer)',
+          share: 'Teilen',
+          copiedToast: 'Link kopiert: bio.cuongthethoi.com ✓',
+          bio: 'Designer · Praxisnahe KI & Tech · Entwickler von KeepDriveNeo & SweepNeo',
+          slogan: '„Lebe mit voller Leidenschaft... bis du alles gegeben hast“',
+          secProducts: 'Websites & Software',
+          blogTitle: 'Cường ThếThôi Blog',
+          blogBadge: 'Offiziell',
+          blogSub: 'Praxisnahe KI-Guides, Tech & Workflows',
+          portTitle: 'Design-Portfolio (NEO-C-VISUAL)',
+          portBadge: 'Anfrage',
+          portSub: 'Werbegrafik, Printdesign & Preisübersicht',
+          kdSub: 'Google Drive & OneDrive einfach synchronisieren',
+          sweepBadge: 'Neu · Win & Mac',
+          sweepSub: 'Sicherer, transparenter & werbefreier Disk-Cleaner',
+          secChannels: 'Videokanäle',
+          ytSub: 'KI, Technik, Software-Tools & Alltag',
+          ttSub: 'Kurze, sofort umsetzbare KI- & Tech-Tipps',
+          vnrSub: '4K Motorrad-POV & authentisches Straßenleben in Vietnam',
+          btcnSub: 'Herzliche vietnamesische Hausmannskost im Alltag',
+          secContact: 'Kontakt & Unterstützung',
+          msgTitle: 'Nachricht via Messenger',
+          msgSub: 'Design-Anfragen, Kooperationen & direkter Kontakt',
+          qrTitle: 'Schnelle Unterstützung per VietQR',
+          qrBadge: 'QR öffnen',
+          qrSub: 'Bank-QR direkt hier anzeigen (Vietnam)',
+          bmcTitle: 'NeoC einen Kaffee spendieren',
+          bmcSub: 'Buy Me a Coffee · Blog & kostenlose Software unterstützen',
+          ppTitle: 'Über PayPal unterstützen',
+          footerPart: 'Teil von',
+          qrModalTitle: '☕ Entwickler unterstützen (NeoC)',
+          qrModalNote: 'Vielen Dank für deine Unterstützung für kostenlose Software und KI-Wissen!'
+        },
+        es: {
+          code: 'ES',
+          docTitle: 'Cường ThếThôi (NeoC) — Diseño, IA Práctica, KeepDriveNeo y SweepNeo',
+          langMenuTitle: 'Elegir idioma',
+          langMore: 'Más idiomas (Traductor de Google)',
+          share: 'Compartir',
+          copiedToast: 'Enlace copiado: bio.cuongthethoi.com ✓',
+          bio: 'Diseñador · IA y Tecnología práctica · Creador de KeepDriveNeo y SweepNeo',
+          slogan: '“Vive al máximo... hasta darlo todo”',
+          secProducts: 'Sitios Web y Software',
+          blogTitle: 'Blog Cường ThếThôi',
+          blogBadge: 'Oficial',
+          blogSub: 'Guías de IA práctica, tecnología y trucos reales',
+          portTitle: 'Portafolio de Diseño (NEO-C-VISUAL)',
+          portBadge: 'Colab',
+          portSub: 'Diseño gráfico publicitario, impresos y tarifas',
+          kdSub: 'Sincroniza y migra Google Drive / OneDrive fácilmente',
+          sweepBadge: 'Nuevo · Win & Mac',
+          sweepSub: 'Limpiador de disco seguro, transparente y sin anuncios',
+          secChannels: 'Canales de Video',
+          ytSub: 'IA, tecnología, software útil y día a día',
+          ttSub: 'Consejos rápidos de IA y tecnología',
+          vnrSub: 'Moto 4K POV y vida auténtica en las calles de Vietnam',
+          btcnSub: 'Comidas caseras familiares de Vietnam cada día',
+          secContact: 'Contacto y Apoyo',
+          msgTitle: 'Escribir por Messenger',
+          msgSub: 'Diseño, colaboraciones y mensajes directos',
+          qrTitle: 'Apoyo rápido por QR Bancario',
+          qrBadge: 'Ver QR',
+          qrSub: 'Abrir código VietQR aquí (bancos de Vietnam)',
+          bmcTitle: 'Invita un café a NeoC',
+          bmcSub: 'Buy Me a Coffee · Apoya el blog y software gratuito',
+          ppTitle: 'Apoyar con PayPal',
+          footerPart: 'Parte del ecosistema',
+          qrModalTitle: '☕ Apoyar al creador (NeoC)',
+          qrModalNote: '¡Gracias por apoyar a NeoC para seguir compartiendo guías de IA y software gratuito!'
+        }
+      };
+
+      var currentLang = 'vi';
+      var langLabel = document.getElementById('langLabel');
+      var btnLang = document.getElementById('btnLang');
+      var langMenu = document.getElementById('langMenu');
+      var langOpts = document.querySelectorAll('.lang-opt');
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = (params.get('lang') || '').toLowerCase().slice(0, 2);
+          if (I18N[q]) return q;
+        } catch (e) {}
+
+        try {
+          var savedLang = localStorage.getItem('neoc_bio_lang');
+          if (savedLang && I18N[savedLang]) return savedLang;
+        } catch (e) {}
+
+        var navLang = ((navigator.language || navigator.userLanguage || 'vi') + '').toLowerCase().slice(0, 2);
+        if (I18N[navLang]) return navLang;
+        return 'en';
+      }
+
+      function applyLang(lang, save) {
+        if (!I18N[lang]) lang = 'en';
+        currentLang = lang;
+        var dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.docTitle;
+        if (langLabel) langLabel.textContent = dict.code;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        langOpts.forEach(function (opt) {
+          var isMatch = opt.getAttribute('data-lang') === lang;
+          opt.classList.toggle('is-active', isMatch);
+          opt.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+        });
+
+        if (save) {
+          try { localStorage.setItem('neoc_bio_lang', lang); } catch (e) {}
+        }
+      }
+
+      function toggleLangMenu(open) {
+        if (!langMenu || !btnLang) return;
+        langMenu.hidden = !open;
+        btnLang.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      applyLang(detectInitialLang(), false);
+
+      if (btnLang && langMenu) {
+        btnLang.addEventListener('click', function (e) {
+          e.stopPropagation();
+          toggleLangMenu(langMenu.hidden);
+        });
+        langOpts.forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            applyLang(opt.getAttribute('data-lang'), true);
+            toggleLangMenu(false);
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!langMenu.hidden && !langMenu.contains(e.target) && !btnLang.contains(e.target)) {
+            toggleLangMenu(false);
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !langMenu.hidden) toggleLangMenu(false);
+        });
+      }
+
       // 1. Theme Sáng/Tối (mặc định Tối công nghệ Vàng Gold & Nâu Đất)
       var root = document.documentElement;
       var saved = 'dark';
@@ -921,12 +1479,15 @@
       var btnShare = document.getElementById('btnShare');
       if (btnShare) {
         btnShare.addEventListener('click', function () {
-          var shareUrl = 'https://bio.cuongthethoi.com/';
+          var shareUrl = currentLang === 'vi'
+            ? 'https://bio.cuongthethoi.com/'
+            : 'https://bio.cuongthethoi.com/?lang=' + currentLang;
+          var copiedMsg = (I18N[currentLang] && I18N[currentLang].copiedToast) || 'Copied ✓';
           if (navigator.share) {
             navigator.share({ title: document.title, url: shareUrl }).catch(function () {});
           } else if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(shareUrl).then(function () {
-              showToast('Đã sao chép bio.cuongthethoi.com ✓');
+              showToast(copiedMsg);
             }).catch(function () {
               showToast(shareUrl);
             });
