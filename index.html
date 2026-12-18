@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cường ThếThôi (NeoC) — Thiết kế, AI, KeepDriveNeo &amp; SweepNeo</title>
+  <meta name="description" content="Trang kết nối chính thức của Cường ThếThôi (NeoC): Blog AI &amp; Công nghệ thực chiến, Portfolio Thiết kế (NEO-C-VISUAL), phần mềm KeepDriveNeo, SweepNeo và hệ thống kênh YouTube, TikTok." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://bio.cuongthethoi.com/" />
+  <link rel="icon" type="image/png" href="assets/logo-icon-128.png" />
+  <link rel="apple-touch-icon" href="assets/logo-cuongthethoi.png" />
+  <meta name="theme-color" content="#14100d" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Cường ThếThôi (NeoC)" />
+  <meta property="og:title" content="Cường ThếThôi (NeoC) — Thiết kế, AI, KeepDriveNeo &amp; SweepNeo" />
+  <meta property="og:description" content="Blog AI &amp; Công nghệ thực chiến, Portfolio Thiết kế, phần mềm KeepDriveNeo &amp; SweepNeo (Win/Mac) và hệ thống kênh video chính chủ." />
+  <meta property="og:url" content="https://bio.cuongthethoi.com/" />
+  <meta property="og:image" content="https://bio.cuongthethoi.com/assets/logo-cuongthethoi.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Cường ThếThôi (NeoC) — Thiết kế, AI &amp; Công nghệ thực chiến" />
+  <meta name="twitter:description" content="Blog cuongthethoi.com, Portfolio Thiết kế, KeepDriveNeo, SweepNeo &amp; hệ thống kênh YouTube, TikTok chính chủ." />
+  <meta name="twitter:image" content="https://bio.cuongthethoi.com/assets/logo-cuongthethoi.png" />
+
+  <!-- Fonts: Plus Jakarta Sans + Inter (đồng bộ cuongthethoi.com) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Schema JSON-LD ProfilePage + Person chuẩn SEO & GEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://bio.cuongthethoi.com/",
+    "inLanguage": "vi-VN",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Cường ThếThôi",
+      "alternateName": "NeoC",
+      "description": "Thiết kế, AI & Công nghệ thực chiến — Tác giả phần mềm KeepDriveNeo và SweepNeo.",
+      "url": "https://www.cuongthethoi.com/",
+      "image": "https://bio.cuongthethoi.com/assets/logo-cuongthethoi.png",
+      "sameAs": [
+        "https://www.cuongthethoi.com/",
+        "https://design.cuongthethoi.com/",
+        "https://keepdriveneo.cuongthethoi.com/",
+        "https://sweepneo.cuongthethoi.com/",
+        "https://github.com/cuongneo",
+        "https://www.youtube.com/@cuongthethoi",
+        "https://www.tiktok.com/@cuongthethoi2568",
+        "https://www.youtube.com/@VietNamRoad68",
+        "https://www.tiktok.com/@bantroncomnha",
+        "https://www.facebook.com/TrangViCaZo/"
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #14100d;
+      --bg-elevated: #1e1813;
+      --bg-elevated-hover: #261f18;
+      --bg-glass: rgba(30, 24, 19, 0.78);
+      --text: #f5efe6;
+      --text-secondary: #cbbda9;
+      --text-muted: #988875;
+      --border: rgba(212, 168, 95, 0.16);
+      --border-hover: rgba(212, 168, 95, 0.52);
+      --gold: #d4a85f;
+      --gold-bright: #e7c685;
+      --gold-deep: #9c7238;
+      --bronze: #b58352;
+      --gold-soft: rgba(212, 168, 95, 0.12);
+      --gold-glow: rgba(212, 168, 95, 0.22);
+      --grid-line: rgba(212, 168, 95, 0.032);
+      --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+      --shadow-hover: 0 16px 36px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 168, 95, 0.28);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #faf7f2;
+      --bg-elevated: #fffdf9;
+      --bg-elevated-hover: #fffaf0;
+      --bg-glass: rgba(255, 253, 249, 0.86);
+      --text: #2b2118;
+      --text-secondary: #5c4d3f;
+      --text-muted: #857565;
+      --border: rgba(166, 118, 56, 0.2);
+      --border-hover: rgba(166, 118, 56, 0.6);
+      --gold: #a67638;
+      --gold-bright: #c5934c;
+      --gold-deep: #7d5333;
+      --bronze: #7d5333;
+      --gold-soft: rgba(166, 118, 56, 0.11);
+      --gold-glow: rgba(166, 118, 56, 0.16);
+      --grid-line: rgba(125, 83, 51, 0.045);
+      --shadow-card: 0 6px 20px -8px rgba(43, 33, 24, 0.09);
+      --shadow-hover: 0 14px 30px -10px rgba(43, 33, 24, 0.16), 0 0 0 1px rgba(166, 118, 56, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(680px 380px at 50% -60px, var(--gold-glow), transparent 72%),
+        radial-gradient(460px 360px at 90% 88%, rgba(181, 131, 82, 0.08), transparent 70%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 18px 18px 48px;
+      position: relative;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-action {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+    .icon-action.is-square { width: 36px; padding: 0; }
+    .icon-action:hover {
+      border-color: var(--border-hover);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .icon-action:hover { color: var(--gold); }
+
+    /* Profile Header */
+    .profile-hero {
+      text-align: center;
+      padding: 10px 8px 22px;
+    }
+    .avatar-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep), var(--gold));
+      box-shadow: 0 0 32px rgba(212, 168, 95, 0.24), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #14100d;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .verified-badge {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #171310;
+      border: 2.5px solid var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-name-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .profile-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      background: linear-gradient(120deg, var(--text) 25%, var(--gold-bright) 78%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    [data-theme="light"] .profile-name {
+      background: linear-gradient(120deg, #2b2118 25%, #8a5f28 85%, #a67638 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .neoc-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 168, 95, 0.34);
+    }
+    [data-theme="light"] .neoc-tag { color: var(--gold); }
+
+    .profile-bio {
+      margin: 0 auto 6px;
+      max-width: 500px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .profile-slogan {
+      margin: 0 auto 18px;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Social Icons Bar */
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-grid;
+      place-items: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .social-btn svg { width: 19px; height: 19px; fill: currentColor; }
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      box-shadow: var(--shadow-hover);
+    }
+    [data-theme="light"] .social-btn:hover { color: var(--gold); }
+
+    /* Section Groups */
+    .link-section {
+      margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 11px;
+      padding: 0 4px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .section-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Luxury Link Cards */
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 168, 95, 0.11), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--bg-elevated-hover);
+      box-shadow: var(--shadow-hover);
+    }
+    .link-card:hover::before { opacity: 1; }
+
+    .link-card.is-featured {
+      border-color: rgba(212, 168, 95, 0.38);
+      background: linear-gradient(135deg, rgba(212, 168, 95, 0.10) 0%, var(--bg-elevated) 55%);
+    }
+    [data-theme="light"] .link-card.is-featured {
+      background: linear-gradient(135deg, rgba(166, 118, 56, 0.09) 0%, var(--bg-elevated) 55%);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 168, 95, 0.24);
+      color: var(--gold-bright);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+    [data-theme="light"] .card-icon { color: var(--gold); }
+    .card-icon svg { width: 21px; height: 21px; }
+    .link-card:hover .card-icon {
+      transform: scale(1.05);
+      border-color: rgba(212, 168, 95, 0.55);
+      background: rgba(212, 168, 95, 0.18);
+    }
+
+    /* Subtle brand tint accents for video/support icons without white-box clash */
+    .card-icon.is-yt { color: #f87171; background: rgba(239, 68, 68, 0.11); border-color: rgba(239, 68, 68, 0.24); }
+    [data-theme="light"] .card-icon.is-yt { color: #dc2626; }
+    .card-icon.is-msg { color: #60a5fa; background: rgba(59, 130, 246, 0.11); border-color: rgba(59, 130, 246, 0.24); }
+    [data-theme="light"] .card-icon.is-msg { color: #2563eb; }
+
+    .card-content {
+      min-width: 0;
+      flex: 1;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .card-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 168, 95, 0.28);
+      white-space: nowrap;
+    }
+    [data-theme="light"] .card-badge { color: var(--gold); }
+    .card-badge.is-new {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #171310;
+      border-color: transparent;
+    }
+    .card-sub {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .card-arrow {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .link-card:hover .card-arrow {
+      transform: translateX(4px);
+      color: var(--gold-bright);
+    }
+    [data-theme="light"] .link-card:hover .card-arrow { color: var(--gold); }
+
+    /* Footer */
+    .bio-footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .bio-footer a {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .bio-footer a:hover { text-decoration: underline; }
+
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 8, 6, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .modal-card {
+      width: min(350px, 100%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .modal-qr {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 12px;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .modal-qr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #171310;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Entrance Animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .profile-hero, .link-section {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .link-section:nth-of-type(1) { animation-delay: 0.06s; }
+    .link-section:nth-of-type(2) { animation-delay: 0.12s; }
+    .link-section:nth-of-type(3) { animation-delay: 0.18s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .profile-hero, .link-section { animation: none; }
+      .link-card, .social-btn, .icon-action { transition: none; }
+    }
+
+    @media (max-width: 480px) {
+      .page-wrap { padding: 14px 14px 40px; }
+      .link-card { padding: 12px 13px; gap: 12px; }
+      .card-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .card-title { font-size: 14.5px; }
+      .card-sub { font-size: 12.5px; }
+      .share-lbl { display: none; }
+      .icon-action.is-share { width: 36px; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <div class="domain-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>bio.cuongthethoi.com</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-action is-share" id="btnShare" type="button" aria-label="Sao chép liên kết trang này" title="Sao chép liên kết">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="share-lbl">Chia sẻ</span>
+        </button>
+        <button class="icon-action is-square" id="btnTheme" type="button" aria-label="Đổi chế độ Sáng hoặc Tối" title="Chuyển Sáng / Tối">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Profile Hero -->
+      <section class="profile-hero" aria-label="Giới thiệu Cường ThếThôi">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="assets/logo-icon-128.png" alt="Logo Cường ThếThôi (NeoC)" width="84" height="84" />
+          </div>
+          <span class="verified-badge" title="Kênh chính chủ Cường ThếThôi" aria-hidden="true">✓</span>
+        </div>
+
+        <div class="profile-name-row">
+          <h1 class="profile-name">Cường ThếThôi</h1>
+          <span class="neoc-tag">NeoC</span>
+        </div>
+
+        <p class="profile-bio">Thiết kế · AI &amp; Công nghệ thực chiến · Tác giả KeepDriveNeo &amp; SweepNeo</p>
+        <p class="profile-slogan">“Sống hết mình... Đến khi... Mình hết sức”</p>
+
+        <!-- 5 Social Icons -->
+        <nav class="social-row" aria-label="Mạng xã hội chính thức">
+          <a class="social-btn" href="https://www.facebook.com/TrangViCaZo/" target="_blank" rel="noopener noreferrer" aria-label="Facebook cá nhân" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a class="social-btn" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin Messenger" title="Messenger">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.003 12.463-2.546-2.716-4.969 2.716 5.466-5.802 2.609 2.716 4.906-2.716-5.466 5.802z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.youtube.com/@cuongthethoi" target="_blank" rel="noopener noreferrer" aria-label="YouTube Cường ThếThôi" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a2.997 2.997 0 0 0-2.11-2.12C19.526 3.56 12 3.56 12 3.56s-7.526 0-9.388.506a2.997 2.997 0 0 0-2.11 2.12C0 8.057 0 12 0 12s0 3.943.502 5.814a2.997 2.997 0 0 0 2.11 2.12c1.862.506 9.388.506 9.388.506s7.526 0 9.388-.506a2.997 2.997 0 0 0 2.11-2.12C24 15.943 24 12 24 12s0-3.943-.502-5.814zM9.6 15.6V8.4L15.84 12 9.6 15.6z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.tiktok.com/@cuongthethoi2568" target="_blank" rel="noopener noreferrer" aria-label="TikTok Cường ThếThôi" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a class="social-btn" href="https://github.com/cuongneo" target="_blank" rel="noopener noreferrer" aria-label="GitHub cuongneo" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+        </nav>
+      </section>
+
+      <!-- Group 1: Website & Phần mềm -->
+      <section class="link-section" aria-labelledby="sec-products">
+        <div class="section-head">
+          <h2 class="section-title" id="sec-products">Website &amp; Phần mềm</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="links-stack">
+          <a class="link-card is-featured" href="https://www.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Blog Cường ThếThôi</span>
+                <span class="card-badge">Trang chính</span>
+              </span>
+              <span class="card-sub">Chia sẻ AI, Công nghệ &amp; Thủ thuật thực chiến</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://design.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Portfolio Thiết kế (NEO-C-VISUAL)</span>
+                <span class="card-badge">Hợp tác</span>
+              </span>
+              <span class="card-sub">Thiết kế đồ họa quảng cáo, ấn phẩm &amp; báo giá</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://keepdriveneo.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">KeepDriveNeo</span>
+                <span class="card-badge">Win · Mac</span>
+              </span>
+              <span class="card-sub">Đồng bộ &amp; chuyển dữ liệu Google Drive / OneDrive</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://sweepneo.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">SweepNeo</span>
+                <span class="card-badge is-new">Mới · Win &amp; Mac</span>
+              </span>
+              <span class="card-sub">Dọn dẹp ổ đĩa an toàn, minh bạch, không quảng cáo</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 2: Hệ thống Kênh Video -->
+      <section class="link-section" aria-labelledby="sec-channels">
+        <div class="section-head">
+          <h2 class="section-title" id="sec-channels">Hệ thống Kênh Video</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="links-stack">
+          <a class="link-card" href="https://www.youtube.com/@cuongthethoi" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon is-yt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.997 2.997 0 0 0-2.11-2.12C19.526 3.56 12 3.56 12 3.56s-7.526 0-9.388.506a2.997 2.997 0 0 0-2.11 2.12C0 8.057 0 12 0 12s0 3.943.502 5.814a2.997 2.997 0 0 0 2.11 2.12c1.862.506 9.388.506 9.388.506s7.526 0 9.388-.506a2.997 2.997 0 0 0 2.11-2.12C24 15.943 24 12 24 12s0-3.943-.502-5.814zM9.6 15.6V8.4L15.84 12 9.6 15.6z"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">YouTube Cường ThếThôi</span>
+              </span>
+              <span class="card-sub">AI, Công nghệ, Phần mềm &amp; Đời sống</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://www.tiktok.com/@cuongthethoi2568" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">TikTok Cường ThếThôi</span>
+              </span>
+              <span class="card-sub">Mẹo công nghệ &amp; AI ngắn gọn dễ làm ngay</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://www.youtube.com/@VietNamRoad68" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon is-yt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Vietnam Road</span>
+                <span class="card-badge">4K POV</span>
+              </span>
+              <span class="card-sub">4K Motorbike POV &amp; nhịp sống đường phố Việt Nam</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://www.tiktok.com/@bantroncomnha" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M9 7c0-1.5 1-2.5 1-4"/><path d="M14 7c0-1.5 1-2.5 1-4"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Bàn Tròn Cơm Nhà</span>
+                <span class="card-badge">TikTok</span>
+              </span>
+              <span class="card-sub">Bữa cơm gia đình ấm cúng mỗi ngày</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 3: Liên hệ & Ủng hộ -->
+      <section class="link-section" aria-labelledby="sec-contact">
+        <div class="section-head">
+          <h2 class="section-title" id="sec-contact">Liên hệ &amp; Ủng hộ</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="links-stack">
+          <a class="link-card" href="https://m.me/trangvicazo" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon is-msg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.003 12.463-2.546-2.716-4.969 2.716 5.466-5.802 2.609 2.716 4.906-2.716-5.466 5.802z"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Nhắn tin Messenger</span>
+              </span>
+              <span class="card-sub">Hợp tác thiết kế, công việc &amp; trao đổi trực tiếp</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <button class="link-card" id="btnOpenQr" type="button">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h6"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Ủng hộ nhanh qua QR Ngân hàng</span>
+                <span class="card-badge">Quét mã</span>
+              </span>
+              <span class="card-sub">Mở mã QR ngay trên trang · Cảm ơn bạn đồng hành</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <a class="link-card" href="https://buymeacoffee.com/cuongthethoi" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Mời NeoC ly cà phê</span>
+              </span>
+              <span class="card-sub">Buy Me a Coffee · Ủng hộ duy trì blog &amp; phần mềm miễn phí</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="link-card" href="https://paypal.me/cuongneo" target="_blank" rel="noopener noreferrer">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            <span class="card-content">
+              <span class="card-title-row">
+                <span class="card-title">Ủng hộ qua PayPal</span>
+              </span>
+              <span class="card-sub">paypal.me/cuongneo</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bio-footer">
+      <div>© 2026 <strong>Cường ThếThôi (NeoC)</strong> · Thuộc hệ sinh thái <a href="https://www.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">cuongthethoi.com</a></div>
+    </footer>
+  </div>
+
+  <!-- QR Support Modal -->
+  <div class="modal-backdrop" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title" id="qrModalTitle">☕ Ủng hộ tác giả (NeoC)</span>
+        <button class="icon-action is-square" id="btnCloseQr" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-qr">
+        <img src="https://lh3.googleusercontent.com/pw/AP1GczNXLxmFpmQYUFaGauIZCNVhz_i9e_oNoq1asPp8AkE8BU_AOcy_UE6cUD58kdXJNlV7dX0mPnV7iruWcDTdj1Iwf2IQu7u2fQGz9lFQqe59XtdrDrbT=w480" alt="Mã QR ủng hộ Cường ThếThôi" loading="lazy" />
+      </div>
+      <p class="modal-note">Cảm ơn bạn đã ủng hộ để NeoC tiếp tục chia sẻ kiến thức AI, thủ thuật &amp; phần mềm miễn phí!</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép liên kết ✓</div>
+
+  <script>
+    (function () {
+      // 1. Theme Sáng/Tối (mặc định Tối công nghệ Vàng Gold & Nâu Đất)
+      var root = document.documentElement;
+      var saved = 'dark';
+      try { saved = localStorage.getItem('neoc_bio_theme') || 'dark'; } catch (e) {}
+      root.setAttribute('data-theme', saved);
+
+      var btnTheme = document.getElementById('btnTheme');
+      if (btnTheme) {
+        btnTheme.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('neoc_bio_theme', next); } catch (e) {}
+        });
+      }
+
+      // 2. Nút Chia sẻ / Sao chép link + Toast
+      var toast = document.getElementById('toast');
+      var toastTimer;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      }
+
+      var btnShare = document.getElementById('btnShare');
+      if (btnShare) {
+        btnShare.addEventListener('click', function () {
+          var shareUrl = 'https://bio.cuongthethoi.com/';
+          if (navigator.share) {
+            navigator.share({ title: document.title, url: shareUrl }).catch(function () {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              showToast('Đã sao chép bio.cuongthethoi.com ✓');
+            }).catch(function () {
+              showToast(shareUrl);
+            });
+          } else {
+            showToast(shareUrl);
+          }
+        });
+      }
+
+      // 3. Modal QR Ủng hộ
+      var qrModal = document.getElementById('qrModal');
+      var btnOpenQr = document.getElementById('btnOpenQr');
+      var btnCloseQr = document.getElementById('btnCloseQr');
+      function setQr(open) {
+        if (!qrModal) return;
+        qrModal.hidden = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      if (btnOpenQr) btnOpenQr.addEventListener('click', function () { setQr(true); });
+      if (btnCloseQr) btnCloseQr.addEventListener('click', function () { setQr(false); });
+      if (qrModal) {
+        qrModal.addEventListener('click', function (e) {
+          if (e.target === qrModal) setQr(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && qrModal && !qrModal.hidden) setQr(false);
+      });
+
+      // 4. Hiệu ứng ánh vàng Gold theo con trỏ trên PC
+      document.querySelectorAll('.link-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

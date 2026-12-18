@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bio.cuongthethoi.com/sitemap.xml
