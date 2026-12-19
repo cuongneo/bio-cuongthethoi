@@ -625,17 +625,19 @@
     }
     [data-theme="light"] .link-card:hover .card-arrow { color: var(--gold); }
 
-    /* Ecosystem Footer Grid */
+    /* Ecosystem Footer Grid — Gold Metal Card */
     .eco-section {
       margin-top: 30px;
-      padding: 18px 16px 16px;
+      padding: 20px 16px 17px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, rgba(212, 168, 95, 0.06) 0%, var(--bg-elevated) 100%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
+      background: linear-gradient(135deg, #e7c580 0%, #d4a455 52%, #b98336 100%);
+      border: 1px solid rgba(255, 240, 200, 0.55);
+      box-shadow: 0 18px 40px -12px rgba(212, 168, 95, 0.34), inset 0 1px 0 rgba(255, 248, 225, 0.55);
+      position: relative;
+      overflow: hidden;
     }
     [data-theme="light"] .eco-section {
-      background: linear-gradient(180deg, rgba(166, 118, 56, 0.06) 0%, var(--bg-elevated) 100%);
+      box-shadow: 0 14px 32px -10px rgba(166, 118, 56, 0.35), inset 0 1px 0 rgba(255, 248, 225, 0.6);
     }
     .eco-head {
       text-align: center;
@@ -644,16 +646,17 @@
     .eco-title {
       margin: 0 0 4px;
       font-family: var(--font-display);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
+      letter-spacing: 0.13em;
+      color: #1b140d;
     }
     .eco-note {
       margin: 0;
       font-size: 12.5px;
-      color: var(--text-muted);
+      font-weight: 500;
+      color: rgba(27, 20, 13, 0.82);
     }
     .eco-grid {
       display: grid;
@@ -666,16 +669,17 @@
       gap: 3px;
       padding: 10px 11px;
       border-radius: 12px;
-      background: var(--bg-glass);
-      border: 1px solid var(--border);
+      background: #1a140f;
+      border: 1px solid rgba(255, 232, 180, 0.22);
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
       min-width: 0;
     }
     .eco-tile:hover {
       transform: translateY(-2px);
-      border-color: var(--border-hover);
-      background: var(--gold-soft);
-      box-shadow: var(--shadow-hover);
+      border-color: #f3d99d;
+      background: #241c15;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(243, 217, 157, 0.35);
     }
     .eco-tile-top {
       display: flex;
@@ -690,15 +694,15 @@
       font-family: var(--font-display);
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
+      color: #f8f2e8;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .eco-arrow {
       font-size: 11.5px;
-      color: var(--gold);
-      opacity: 0.75;
+      color: #e7c685;
+      opacity: 0.82;
       flex-shrink: 0;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
@@ -709,14 +713,14 @@
     .eco-domain {
       font-size: 11px;
       font-weight: 600;
-      color: var(--gold);
+      color: #e7c685;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .eco-desc {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: #cbbda9;
       line-height: 1.35;
     }
 
