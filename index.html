@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="assets/logo-icon-128.png" />
   <link rel="apple-touch-icon" href="assets/logo-cuongthethoi.png" />
   <meta name="theme-color" content="#14100d" />
+  <meta name="color-scheme" content="dark light" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="profile" />
@@ -67,6 +68,7 @@
 
   <style>
     :root {
+      color-scheme: dark;
       --bg: #14100d;
       --bg-elevated: #1e1813;
       --bg-elevated-hover: #261f18;
@@ -92,6 +94,7 @@
     }
 
     [data-theme="light"] {
+      color-scheme: light;
       --bg: #faf7f2;
       --bg-elevated: #fffdf9;
       --bg-elevated-hover: #fffaf0;
@@ -399,16 +402,18 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.18;
+      color: var(--gold-bright);
       background: linear-gradient(120deg, var(--text) 25%, var(--gold-bright) 78%, var(--gold) 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
     }
     [data-theme="light"] .profile-name {
+      color: #8a5f28;
       background: linear-gradient(120deg, #2b2118 25%, #8a5f28 85%, #a67638 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
     }
     .neoc-tag {
       display: inline-flex;
@@ -1715,15 +1720,22 @@
 
       // 1. Theme Sáng/Tối (mặc định Tối công nghệ Vàng Gold & Nâu Đất)
       var root = document.documentElement;
+      var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      var metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (metaThemeColor) metaThemeColor.setAttribute('content', theme === 'light' ? '#faf7f2' : '#14100d');
+        if (metaColorScheme) metaColorScheme.setAttribute('content', theme === 'light' ? 'light' : 'dark');
+      }
       var saved = 'dark';
       try { saved = localStorage.getItem('neoc_bio_theme') || 'dark'; } catch (e) {}
-      root.setAttribute('data-theme', saved);
+      applyTheme(saved);
 
       var btnTheme = document.getElementById('btnTheme');
       if (btnTheme) {
         btnTheme.addEventListener('click', function () {
           var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', next);
+          applyTheme(next);
           try { localStorage.setItem('neoc_bio_theme', next); } catch (e) {}
         });
       }
