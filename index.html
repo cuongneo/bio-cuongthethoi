@@ -51,6 +51,7 @@
         "https://design.cuongthethoi.com/",
         "https://keepdriveneo.cuongthethoi.com/",
         "https://sweepneo.cuongthethoi.com/",
+        "https://tickneo.cuongthethoi.com/",
         "https://github.com/cuongneo",
         "https://www.youtube.com/@cuongthethoi",
         "https://www.tiktok.com/@cuongthethoi2568",
@@ -624,10 +625,105 @@
     }
     [data-theme="light"] .link-card:hover .card-arrow { color: var(--gold); }
 
+    /* Ecosystem Footer Grid */
+    .eco-section {
+      margin-top: 30px;
+      padding: 18px 16px 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(212, 168, 95, 0.06) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    [data-theme="light"] .eco-section {
+      background: linear-gradient(180deg, rgba(166, 118, 56, 0.06) 0%, var(--bg-elevated) 100%);
+    }
+    .eco-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .eco-title {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .eco-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .eco-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      min-width: 0;
+    }
+    .eco-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--gold-soft);
+      box-shadow: var(--shadow-hover);
+    }
+    .eco-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .eco-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .eco-arrow {
+      font-size: 11.5px;
+      color: var(--gold);
+      opacity: 0.75;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .eco-tile:hover .eco-arrow {
+      transform: translate(2px, -1px);
+      opacity: 1;
+    }
+    .eco-domain {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .eco-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
     /* Footer */
     .bio-footer {
-      margin-top: 34px;
-      padding-top: 18px;
+      margin-top: 22px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       text-align: center;
       font-size: 12.5px;
@@ -734,6 +830,10 @@
       .link-card, .social-btn, .icon-action { transition: none; }
     }
 
+    @media (max-width: 520px) {
+      .eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 480px) {
       .page-wrap { padding: 14px 14px 40px; }
       .domain-pill { padding: 6px 10px; font-size: 12px; }
@@ -741,6 +841,8 @@
       .card-icon { width: 40px; height: 40px; border-radius: 11px; }
       .card-title { font-size: 14.5px; }
       .card-sub { font-size: 12.5px; }
+      .eco-section { padding: 15px 12px 13px; }
+      .eco-tile { padding: 9px 10px; }
       .share-lbl { display: none; }
       .icon-action.is-share { width: 36px; padding: 0; }
     }
@@ -928,9 +1030,9 @@
             <span class="card-content">
               <span class="card-title-row">
                 <span class="card-title">TickNeo</span>
-                <span class="card-badge is-new">Mới · Win · Mac · iPhone</span>
+                <span class="card-badge is-new" data-i18n="tickBadge">Mới · Win · Mac · iPhone</span>
               </span>
-              <span class="card-sub">Nhắc việc trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày</span>
+              <span class="card-sub" data-i18n="tickSub">Nhắc việc trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày</span>
             </span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
@@ -1063,6 +1165,69 @@
           </a>
         </div>
       </section>
+      <!-- Ecosystem Footer Section -->
+      <section class="eco-section" aria-labelledby="sec-ecosystem">
+        <div class="eco-head">
+          <h2 class="eco-title" id="sec-ecosystem" data-i18n="ecoTitle">Hệ sinh thái NeoC</h2>
+          <p class="eco-note" data-i18n="ecoNote">Website &amp; phần mềm miễn phí, 0 quảng cáo từ Cường ThếThôi</p>
+        </div>
+
+        <nav class="eco-grid" aria-label="Hệ sinh thái NeoC">
+          <a class="eco-tile" href="https://www.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="eco-tile-top">
+              <span class="eco-name">🌐 Blog</span>
+              <span class="eco-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="eco-domain">cuongthethoi.com</span>
+            <span class="eco-desc" data-i18n="ecoBlog">Blog AI &amp; Công nghệ</span>
+          </a>
+
+          <a class="eco-tile" href="https://design.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="eco-tile-top">
+              <span class="eco-name">🎨 Portfolio</span>
+              <span class="eco-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="eco-domain">design.cuongthethoi.com</span>
+            <span class="eco-desc" data-i18n="ecoDesign">Thiết kế đồ họa</span>
+          </a>
+
+          <a class="eco-tile" href="https://keepdriveneo.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="eco-tile-top">
+              <span class="eco-name">☁️ KeepDriveNeo</span>
+              <span class="eco-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="eco-domain">keepdriveneo.cuongthethoi.com</span>
+            <span class="eco-desc" data-i18n="ecoKd">Đồng bộ Drive / Cloud</span>
+          </a>
+
+          <a class="eco-tile" href="https://sweepneo.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="eco-tile-top">
+              <span class="eco-name">🧹 SweepNeo</span>
+              <span class="eco-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="eco-domain">sweepneo.cuongthethoi.com</span>
+            <span class="eco-desc" data-i18n="ecoSweep">Dọn rác máy tính</span>
+          </a>
+
+          <a class="eco-tile" href="https://tickneo.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+            <span class="eco-tile-top">
+              <span class="eco-name">✅ TickNeo</span>
+              <span class="eco-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="eco-domain">tickneo.cuongthethoi.com</span>
+            <span class="eco-desc" data-i18n="ecoTick">Nhắc việc trợ lý AI</span>
+          </a>
+
+          <a class="eco-tile" href="https://github.com/cuongneo" target="_blank" rel="noopener noreferrer">
+            <span class="eco-tile-top">
+              <span class="eco-name">⚡ GitHub</span>
+              <span class="eco-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span class="eco-domain">github.com/cuongneo</span>
+            <span class="eco-desc" data-i18n="ecoGh">Mã nguồn &amp; Phát hành</span>
+          </a>
+        </nav>
+      </section>
     </main>
 
     <footer class="bio-footer">
@@ -1109,6 +1274,8 @@
           kdSub: 'Đồng bộ & chuyển dữ liệu Google Drive / OneDrive',
           sweepBadge: 'Mới · Win & Mac',
           sweepSub: 'Dọn dẹp ổ đĩa an toàn, minh bạch, không quảng cáo',
+          tickBadge: 'Mới · Win · Mac · iPhone',
+          tickSub: 'Nhắc việc trợ lý AI (TickAI) & Quản lý việc hằng ngày',
           secChannels: 'Hệ thống Kênh Video',
           ytSub: 'AI, Công nghệ, Phần mềm & Đời sống',
           ttSub: 'Mẹo công nghệ & AI ngắn gọn dễ làm ngay',
@@ -1124,6 +1291,14 @@
           bmcSub: 'Buy Me a Coffee · Ủng hộ duy trì blog & phần mềm miễn phí',
           ppTitle: 'Ủng hộ qua PayPal',
           footerPart: 'Thuộc hệ sinh thái',
+          ecoTitle: 'Hệ sinh thái NeoC',
+          ecoNote: 'Website & phần mềm miễn phí, 0 quảng cáo từ Cường ThếThôi',
+          ecoBlog: 'Blog AI & Công nghệ',
+          ecoDesign: 'Thiết kế đồ họa',
+          ecoKd: 'Đồng bộ Drive / Cloud',
+          ecoSweep: 'Dọn rác máy tính',
+          ecoTick: 'Nhắc việc trợ lý AI',
+          ecoGh: 'Mã nguồn & Phát hành',
           qrModalTitle: '☕ Ủng hộ tác giả (NeoC)',
           qrModalNote: 'Cảm ơn bạn đã ủng hộ để NeoC tiếp tục chia sẻ kiến thức AI, thủ thuật & phần mềm miễn phí!'
         },
@@ -1146,6 +1321,8 @@
           kdSub: 'Sync & migrate Google Drive / OneDrive effortlessly',
           sweepBadge: 'New · Win & Mac',
           sweepSub: 'Safe, transparent, ad-free disk cleaner',
+          tickBadge: 'New · Win · Mac · iPhone',
+          tickSub: 'AI task bridge (TickAI) & daily task manager',
           secChannels: 'Video Channels',
           ytSub: 'AI, Tech, Software tools & daily life',
           ttSub: 'Quick, actionable AI & tech tips',
@@ -1161,6 +1338,14 @@
           bmcSub: 'Buy Me a Coffee · Support free software & blog',
           ppTitle: 'Support via PayPal',
           footerPart: 'Part of the',
+          ecoTitle: 'NeoC Ecosystem',
+          ecoNote: 'Free, ad-free websites & desktop tools by Cường ThếThôi',
+          ecoBlog: 'AI & Tech Blog',
+          ecoDesign: 'Graphic Design',
+          ecoKd: 'Drive / Cloud Sync',
+          ecoSweep: 'Safe Disk Cleaner',
+          ecoTick: 'AI Task Manager',
+          ecoGh: 'Source & Releases',
           qrModalTitle: '☕ Support the Creator (NeoC)',
           qrModalNote: 'Thank you for supporting NeoC to keep sharing practical AI guides and free software!'
         },
@@ -1183,6 +1368,8 @@
           kdSub: 'Google Drive / OneDrive の同期・データ移行ツール',
           sweepBadge: '新作 · Win & Mac',
           sweepSub: '安全・透明・広告なしのディスククリーンアップ',
+          tickBadge: '新作 · Win · Mac · iPhone',
+          tickSub: 'AI タスク連携 (TickAI) ＆ 毎日のタスク管理',
           secChannels: '動画チャンネル',
           ytSub: 'AI・テクノロジー・便利ソフト＆日常',
           ttSub: 'すぐ使えるAI＆テックの時短テクニック',
@@ -1198,6 +1385,14 @@
           bmcSub: 'Buy Me a Coffee · 無料ソフトとブログの運営支援',
           ppTitle: 'PayPal で応援する',
           footerPart: '公式エコシステム：',
+          ecoTitle: 'NeoC エコシステム',
+          ecoNote: 'Cường ThếThôi の無料・広告なしサイト＆ツール一覧',
+          ecoBlog: 'AI・テックブログ',
+          ecoDesign: 'デザイン制作',
+          ecoKd: 'クラウド同期',
+          ecoSweep: '安全なPC掃除',
+          ecoTick: 'AI タスク管理',
+          ecoGh: 'ソース・リリース',
           qrModalTitle: '☕ クリエイターを応援 (NeoC)',
           qrModalNote: 'ご支援ありがとうございます！今後も無料ソフトとAI情報を発信し続けます。'
         },
@@ -1220,6 +1415,8 @@
           kdSub: 'Google Drive / OneDrive 동기화 및 데이터 이전',
           sweepBadge: '신규 · Win & Mac',
           sweepSub: '안전하고 투명한 무광고 디스크 정리 도구',
+          tickBadge: '신규 · Win · Mac · iPhone',
+          tickSub: 'AI 작업 비서 (TickAI) & 일일 할 일 관리',
           secChannels: '비디오 채널',
           ytSub: 'AI, 테크, 소프트웨어 & 일상',
           ttSub: '바로 써먹는 짧은 AI & 테크 꿀팁',
@@ -1235,6 +1432,14 @@
           bmcSub: 'Buy Me a Coffee · 무료 소프트웨어 & 블로그 후원',
           ppTitle: 'PayPal로 후원하기',
           footerPart: '공식 생태계:',
+          ecoTitle: 'NeoC 생태계',
+          ecoNote: 'Cường ThếThôi의 무료·무광고 웹사이트 및 소프트웨어',
+          ecoBlog: 'AI · 테크 블로그',
+          ecoDesign: '그래픽 디자인',
+          ecoKd: '클라우드 동기화',
+          ecoSweep: '안전한 PC 정리',
+          ecoTick: 'AI 할 일 관리',
+          ecoGh: '소스 및 릴리스',
           qrModalTitle: '☕ 크리에이터 후원 (NeoC)',
           qrModalNote: '후원해 주셔서 감사합니다! 무료 소프트웨어와 유익한 AI 정보를 계속 공유하겠습니다.'
         },
@@ -1257,6 +1462,8 @@
           kdSub: '轻松同步与迁移 Google Drive / OneDrive 数据',
           sweepBadge: '新品 · Win & Mac',
           sweepSub: '安全、透明、无广告的磁盘清理工具',
+          tickBadge: '新品 · Win · Mac · iPhone',
+          tickSub: 'AI 助理提醒 (TickAI) 与日常任务管理',
           secChannels: '视频频道',
           ytSub: 'AI、科技、实用软件与生活',
           ttSub: '简短实用的 AI 与科技小技巧',
@@ -1272,6 +1479,14 @@
           bmcSub: 'Buy Me a Coffee · 支持免费软件与博客更新',
           ppTitle: '通过 PayPal 支持',
           footerPart: '隶属生态',
+          ecoTitle: 'NeoC 生态系统',
+          ecoNote: 'Cường ThếThôi 出品的免费、无广告网站与软件',
+          ecoBlog: 'AI 与科技博客',
+          ecoDesign: '平面设计作品集',
+          ecoKd: '云盘同步迁移',
+          ecoSweep: '安全磁盘清理',
+          ecoTick: 'AI 任务管理',
+          ecoGh: '源码与版本发布',
           qrModalTitle: '☕ 支持作者 (NeoC)',
           qrModalNote: '感谢您的支持，让 NeoC 持续分享实用 AI 技巧与免费软件！'
         },
@@ -1294,6 +1509,8 @@
           kdSub: 'Synchronisation & migration Google Drive / OneDrive',
           sweepBadge: 'Nouveau · Win & Mac',
           sweepSub: 'Nettoyeur de disque sûr, transparent et sans pub',
+          tickBadge: 'Nouveau · Win · Mac · iPhone',
+          tickSub: 'Rappels IA (TickAI) & gestion des tâches quotidiennes',
           secChannels: 'Chaînes Vidéo',
           ytSub: 'IA, Tech, logiciels utiles & quotidien',
           ttSub: 'Astuces IA & tech rapides à appliquer',
@@ -1309,6 +1526,14 @@
           bmcSub: 'Buy Me a Coffee · Soutenir le blog & logiciels gratuits',
           ppTitle: 'Soutenir via PayPal',
           footerPart: 'Écosystème',
+          ecoTitle: 'Écosystème NeoC',
+          ecoNote: 'Sites web & logiciels gratuits, sans pub par Cường ThếThôi',
+          ecoBlog: 'Blog IA & Tech',
+          ecoDesign: 'Design graphique',
+          ecoKd: 'Synchro Cloud',
+          ecoSweep: 'Nettoyage PC',
+          ecoTick: 'Tâches IA',
+          ecoGh: 'Code & Versions',
           qrModalTitle: '☕ Soutenir le créateur (NeoC)',
           qrModalNote: 'Merci pour votre soutien pour continuer à partager des guides IA et logiciels gratuits !'
         },
@@ -1331,6 +1556,8 @@
           kdSub: 'Google Drive & OneDrive einfach synchronisieren',
           sweepBadge: 'Neu · Win & Mac',
           sweepSub: 'Sicherer, transparenter & werbefreier Disk-Cleaner',
+          tickBadge: 'Neu · Win · Mac · iPhone',
+          tickSub: 'KI-Aufgabenbrücke (TickAI) & täglicher Aufgabenplaner',
           secChannels: 'Videokanäle',
           ytSub: 'KI, Technik, Software-Tools & Alltag',
           ttSub: 'Kurze, sofort umsetzbare KI- & Tech-Tipps',
@@ -1346,6 +1573,14 @@
           bmcSub: 'Buy Me a Coffee · Blog & kostenlose Software unterstützen',
           ppTitle: 'Über PayPal unterstützen',
           footerPart: 'Teil von',
+          ecoTitle: 'NeoC Ökosystem',
+          ecoNote: 'Kostenlose, werbefreie Websites & Tools von Cường ThếThôi',
+          ecoBlog: 'KI- & Tech-Blog',
+          ecoDesign: 'Grafikdesign',
+          ecoKd: 'Cloud-Sync',
+          ecoSweep: 'Disk-Cleaner',
+          ecoTick: 'KI-Aufgaben',
+          ecoGh: 'Code & Releases',
           qrModalTitle: '☕ Entwickler unterstützen (NeoC)',
           qrModalNote: 'Vielen Dank für deine Unterstützung für kostenlose Software und KI-Wissen!'
         },
@@ -1368,6 +1603,8 @@
           kdSub: 'Sincroniza y migra Google Drive / OneDrive fácilmente',
           sweepBadge: 'Nuevo · Win & Mac',
           sweepSub: 'Limpiador de disco seguro, transparente y sin anuncios',
+          tickBadge: 'Nuevo · Win · Mac · iPhone',
+          tickSub: 'Asistente de tareas IA (TickAI) y gestor diario',
           secChannels: 'Canales de Video',
           ytSub: 'IA, tecnología, software útil y día a día',
           ttSub: 'Consejos rápidos de IA y tecnología',
@@ -1383,6 +1620,14 @@
           bmcSub: 'Buy Me a Coffee · Apoya el blog y software gratuito',
           ppTitle: 'Apoyar con PayPal',
           footerPart: 'Parte del ecosistema',
+          ecoTitle: 'Ecosistema NeoC',
+          ecoNote: 'Webs y software gratis sin anuncios de Cường ThếThôi',
+          ecoBlog: 'Blog de IA y Tech',
+          ecoDesign: 'Diseño gráfico',
+          ecoKd: 'Sincro en la nube',
+          ecoSweep: 'Limpiador seguro',
+          ecoTick: 'Tareas con IA',
+          ecoGh: 'Código y versiones',
           qrModalTitle: '☕ Apoyar al creador (NeoC)',
           qrModalNote: '¡Gracias por apoyar a NeoC para seguir compartiendo guías de IA y software gratuito!'
         }
