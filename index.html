@@ -941,6 +941,76 @@
       .link-card, .social-btn, .icon-action { transition: none; }
     }
 
+    @media (min-width: 768px) {
+      .page-wrap {
+        max-width: 960px;
+        padding: 26px 28px 56px;
+      }
+      .top-bar {
+        margin-bottom: 24px;
+      }
+      .profile-hero {
+        padding: 12px 16px 28px;
+      }
+      .avatar-ring {
+        width: 112px;
+        height: 112px;
+      }
+      .profile-name {
+        font-size: 32px;
+      }
+      .profile-bio {
+        max-width: 580px;
+        font-size: 15px;
+      }
+      .social-row {
+        gap: 10px;
+      }
+      .social-btn {
+        width: 44px;
+        height: 44px;
+      }
+      .link-section {
+        margin-top: 28px;
+      }
+      .links-stack {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .link-card {
+        height: 100%;
+        padding: 15px 17px;
+      }
+      .link-card.is-featured,
+      .link-card.is-wide {
+        grid-column: 1 / -1;
+      }
+      .link-card.is-featured {
+        padding: 17px 20px;
+      }
+      .card-title {
+        font-size: 15.5px;
+      }
+      .card-sub {
+        font-size: 13.5px;
+      }
+      .eco-section {
+        margin-top: 34px;
+        padding: 24px 22px 22px;
+      }
+      .eco-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 11px;
+      }
+      .eco-tile {
+        flex: 0 1 calc((100% - 33px) / 4);
+        padding: 12px 13px;
+      }
+    }
+
     @media (max-width: 520px) {
       .eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1092,7 +1162,7 @@
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
 
-          <a class="link-card" href="https://design.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
+          <a class="link-card is-wide" href="https://design.cuongthethoi.com/" target="_blank" rel="noopener noreferrer">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
             </span>
