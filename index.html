@@ -541,12 +541,113 @@
     }
     .link-card:hover::before { opacity: 1; }
 
+    /* Featured CTA Card — Gold Metal + Glow + Shimmer (Hướng 1 + 2) */
     .link-card.is-featured {
-      border-color: rgba(212, 168, 95, 0.38);
-      background: linear-gradient(135deg, rgba(212, 168, 95, 0.10) 0%, var(--bg-elevated) 55%);
+      padding: 15px 16px;
+      border: 1.5px solid rgba(255, 236, 188, 0.72);
+      background: linear-gradient(135deg, #edd090 0%, #d4a455 52%, #b57e32 100%);
+      box-shadow:
+        0 14px 34px -10px rgba(212, 168, 95, 0.44),
+        0 0 22px -4px rgba(212, 168, 95, 0.32),
+        inset 0 1px 0 rgba(255, 248, 226, 0.65);
+    }
+    .link-card.is-featured > * {
+      position: relative;
+      z-index: 1;
+    }
+    .link-card.is-featured::before {
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 250, 234, 0.34), transparent 65%);
+    }
+    .link-card.is-featured::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -65%;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 250, 232, 0.34) 50%, transparent 100%);
+      transform: skewX(-18deg);
+      pointer-events: none;
+      animation: featuredShimmer 4.6s ease-in-out infinite;
+    }
+    @keyframes featuredShimmer {
+      0%, 58% { left: -65%; opacity: 0; }
+      65% { opacity: 1; }
+      92%, 100% { left: 135%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .link-card.is-featured::after { animation: none; display: none; }
+    }
+    .link-card.is-featured:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 245, 214, 0.92);
+      background: linear-gradient(135deg, #f2d89d 0%, #daad60 52%, #bf883b 100%);
+      box-shadow:
+        0 18px 40px -8px rgba(212, 168, 95, 0.58),
+        0 0 28px -2px rgba(231, 198, 133, 0.42),
+        inset 0 1px 0 rgba(255, 250, 232, 0.78);
+    }
+    .link-card.is-featured .card-icon {
+      background: #1a140f;
+      border-color: rgba(255, 236, 188, 0.34);
+      color: #f3d696;
+      box-shadow: 0 6px 16px -6px rgba(20, 14, 9, 0.65);
+    }
+    .link-card.is-featured:hover .card-icon {
+      background: #140f0b;
+      border-color: rgba(255, 240, 198, 0.65);
+      color: #fae3ae;
+    }
+    .link-card.is-featured .card-title {
+      color: #17110c;
+      font-weight: 800;
+    }
+    .link-card.is-featured .card-sub {
+      color: #362516;
+      font-weight: 500;
+    }
+    .link-card.is-featured .card-badge {
+      background: #1a140f;
+      color: #f3d696;
+      border-color: rgba(255, 236, 188, 0.28);
+      box-shadow: 0 2px 8px rgba(20, 14, 9, 0.28);
+    }
+    .link-card.is-featured .card-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(26, 20, 15, 0.14);
+      border: 1px solid rgba(26, 20, 15, 0.16);
+      color: #17110c;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .link-card.is-featured:hover .card-arrow {
+      transform: translateX(3px);
+      background: #1a140f;
+      border-color: rgba(255, 236, 188, 0.38);
+      color: #f3d696;
     }
     [data-theme="light"] .link-card.is-featured {
-      background: linear-gradient(135deg, rgba(166, 118, 56, 0.09) 0%, var(--bg-elevated) 55%);
+      border-color: rgba(166, 118, 56, 0.55);
+      background: linear-gradient(135deg, #ebd094 0%, #d4a455 52%, #b68033 100%);
+      box-shadow:
+        0 12px 28px -8px rgba(166, 118, 56, 0.38),
+        0 0 18px -4px rgba(197, 147, 76, 0.28),
+        inset 0 1px 0 rgba(255, 248, 226, 0.7);
+    }
+    [data-theme="light"] .link-card.is-featured:hover {
+      box-shadow:
+        0 16px 34px -8px rgba(166, 118, 56, 0.48),
+        0 0 24px -2px rgba(197, 147, 76, 0.35),
+        inset 0 1px 0 rgba(255, 250, 232, 0.8);
+    }
+    [data-theme="light"] .link-card.is-featured .card-icon,
+    [data-theme="light"] .link-card.is-featured .card-badge {
+      color: #f3d696;
+    }
+    [data-theme="light"] .link-card.is-featured:hover .card-arrow {
+      color: #f3d696;
     }
 
     .card-icon {
