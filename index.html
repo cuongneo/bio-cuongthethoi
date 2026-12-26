@@ -7,6 +7,7 @@
   <meta name="description" content="Trang kết nối chính thức của Cường ThếThôi (NeoC): Blog AI &amp; Công nghệ thực chiến, Portfolio Thiết kế (NEO-C-VISUAL), 4 phần mềm miễn phí KeepDriveNeo, SweepNeo, TickNeo, FrameNeo và hệ thống kênh YouTube, TikTok." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://bio.cuongthethoi.com/" />
+  <link rel="alternate" type="text/markdown" href="https://bio.cuongthethoi.com/llms.txt" title="LLMs.txt Knowledge Index" />
   <link rel="icon" type="image/png" href="assets/logo-icon-128.png" />
   <link rel="apple-touch-icon" href="assets/logo-cuongthethoi.png" />
   <meta name="theme-color" content="#14100d" />
@@ -33,37 +34,153 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Schema JSON-LD ProfilePage + Person chuẩn SEO & GEO -->
+  <!-- Schema JSON-LD @graph (ProfilePage + Person + ItemList) chuẩn SEO & GEO 2026 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "url": "https://bio.cuongthethoi.com/",
-    "inLanguage": ["vi-VN", "en", "ja", "ko", "zh-CN", "fr", "de", "es"],
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Cường ThếThôi",
-      "alternateName": "NeoC",
-      "description": "Thiết kế, AI & Công nghệ thực chiến — Tác giả 4 phần mềm miễn phí KeepDriveNeo, SweepNeo, TickNeo và FrameNeo.",
-      "url": "https://www.cuongthethoi.com/",
-      "image": "https://bio.cuongthethoi.com/assets/logo-cuongthethoi.png",
-      "sameAs": [
-        "https://www.cuongthethoi.com/",
-        "https://design.cuongthethoi.com/",
-        "https://keepdriveneo.cuongthethoi.com/",
-        "https://sweepneo.cuongthethoi.com/",
-        "https://tickneo.cuongthethoi.com/",
-        "https://frameneo.cuongthethoi.com/",
-        "https://github.com/cuongneo",
-        "https://www.youtube.com/@cuongthethoi",
-        "https://www.tiktok.com/@cuongthethoi2568",
-        "https://www.youtube.com/@VietNamRoad68",
-        "https://www.tiktok.com/@bantroncomnha",
-        "https://www.facebook.com/TrangViCaZo/",
-        "https://www.instagram.com/trangvicazo/",
-        "https://www.threads.com/@trangvicazo"
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://bio.cuongthethoi.com/#profilepage",
+        "url": "https://bio.cuongthethoi.com/",
+        "dateModified": "2026-12-26",
+        "inLanguage": ["vi-VN", "en", "ja", "ko", "zh-CN", "fr", "de", "es"],
+        "mainEntity": { "@id": "https://bio.cuongthethoi.com/#person" },
+        "hasPart": { "@id": "https://bio.cuongthethoi.com/#ecosystem" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://bio.cuongthethoi.com/#person",
+        "name": "Cường ThếThôi",
+        "alternateName": "NeoC",
+        "jobTitle": "Senior Packaging Designer & Independent Software Creator",
+        "description": "Thiết kế bao bì Dược phẩm/TPCN (10+ năm), AI & Công nghệ thực chiến — Tác giả 4 phần mềm miễn phí KeepDriveNeo, SweepNeo, TickNeo, FrameNeo và bộ sản phẩm số Vietnam Road.",
+        "url": "https://www.cuongthethoi.com/",
+        "image": "https://bio.cuongthethoi.com/assets/logo-cuongthethoi.png",
+        "knowsAbout": [
+          "Pharmaceutical Packaging Design",
+          "Practical AI Workflows",
+          "Windows & macOS Utilities",
+          "Digital Travel Guides"
+        ],
+        "sameAs": [
+          "https://www.cuongthethoi.com/",
+          "https://design.cuongthethoi.com/",
+          "https://keepdriveneo.cuongthethoi.com/",
+          "https://sweepneo.cuongthethoi.com/",
+          "https://tickneo.cuongthethoi.com/",
+          "https://frameneo.cuongthethoi.com/",
+          "https://github.com/cuongneo",
+          "https://www.youtube.com/@cuongthethoi",
+          "https://www.tiktok.com/@cuongthethoi2568",
+          "https://www.youtube.com/@VietNamRoad68",
+          "https://www.bilibili.tv/vi/space/1069095402",
+          "https://www.tiktok.com/@bantroncomnha",
+          "https://www.facebook.com/TrangViCaZo/",
+          "https://www.instagram.com/trangvicazo/",
+          "https://www.threads.com/@trangvicazo",
+          "https://buymeacoffee.com/cuongthethoi",
+          "https://payhip.com/b/O6QuL",
+          "https://www.reddit.com/user/NeoC2568/",
+          "https://paypal.me/cuongneo"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://bio.cuongthethoi.com/#ecosystem",
+        "name": "NeoC Free Software, Design Studio & Digital Products",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "KeepDriveNeo",
+              "softwareVersion": "3.3.8",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Windows, macOS",
+              "url": "https://keepdriveneo.cuongthethoi.com/",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "SweepNeo",
+              "softwareVersion": "1.2.3",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Windows, macOS",
+              "url": "https://sweepneo.cuongthethoi.com/",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "TickNeo",
+              "softwareVersion": "2.3.3",
+              "applicationCategory": "ProductivityApplication",
+              "operatingSystem": "Windows, macOS, iOS PWA",
+              "url": "https://tickneo.cuongthethoi.com/",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "FrameNeo",
+              "softwareVersion": "2.1.0",
+              "applicationCategory": "PhotographyApplication",
+              "operatingSystem": "Android, iOS PWA",
+              "url": "https://frameneo.cuongthethoi.com/",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "ProfessionalService",
+              "name": "NeoCVisual Design Studio",
+              "url": "https://design.cuongthethoi.com/",
+              "description": "Pharmaceutical, dietary supplement packaging & commercial ad visual design studio (10+ years)."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "Product",
+              "name": "Hanoi Offline Insider Map v1.1 (2026 Verified · EN / 中文)",
+              "url": "https://payhip.com/b/O6QuL",
+              "description": "Bilingual offline interactive HTML map covering 30 verified local Hanoi spots (2026), KML 2.2 GPS file, and Vietnamese Point & Order food cards.",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "price": "14.00",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://payhip.com/b/O6QuL"
+                },
+                {
+                  "@type": "Offer",
+                  "price": "14.00",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://buymeacoffee.com/cuongthethoi/e/616468"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -732,6 +849,33 @@
     }
     [data-theme="light"] .link-card:hover .card-arrow { color: var(--gold); }
 
+    /* Hanoi Map Dual Checkout Row */
+    .hn-group {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .hn-alt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px dashed var(--border-hover);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .hn-alt-bar:hover {
+      background: rgba(212, 168, 95, 0.2);
+      color: var(--text);
+    }
+    .hn-alt-bar strong { color: var(--gold-bright); font-weight: 700; }
+    [data-theme="light"] .hn-alt-bar strong { color: var(--gold); }
+
     /* Ecosystem Footer Grid — Gold Metal Card */
     .eco-section {
       margin-top: 30px;
@@ -1232,19 +1376,25 @@
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
 
-          <a class="link-card is-wide" href="https://payhip.com/b/O6QuL" target="_blank" rel="noopener noreferrer">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-            </span>
-            <span class="card-content">
-              <span class="card-title-row">
-                <span class="card-title" data-i18n="hnMapTitle">Bản đồ Offline &amp; Lộ thư Hà Nội (EN / 中文)</span>
-                <span class="card-badge is-new" data-i18n="hnMapBadge">$14 · Payhip</span>
+          <div class="hn-group">
+            <a class="link-card" href="https://payhip.com/b/O6QuL" target="_blank" rel="noopener noreferrer">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
               </span>
-              <span class="card-sub" data-i18n="hnMapSub">30 điểm ăn ngon &amp; cà phê thật tại Hà Nội · 100% Offline HTML + KML + Thẻ gọi món</span>
-            </span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </a>
+              <span class="card-content">
+                <span class="card-title-row">
+                  <span class="card-title" data-i18n="hnMapTitle">Bản đồ Offline &amp; Lộ thư Hà Nội v1.1 (EN / 中文)</span>
+                  <span class="card-badge is-new" data-i18n="hnMapBadge">$14 · v1.1 · Payhip</span>
+                </span>
+                <span class="card-sub" data-i18n="hnMapSub">v1.1 · 30 điểm thật kiểm chứng 2026 · 100% Offline HTML + KML + Thẻ gọi món</span>
+              </span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="hn-alt-bar" href="https://buymeacoffee.com/cuongthethoi/e/616468" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hnBmcAlt">Cổng thanh toán quốc tế phụ ($14): Buy Me a Coffee Shop</span>
+              <strong aria-hidden="true">BMC ↗</strong>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1496,9 +1646,10 @@
           tickSub: 'Nhắc việc trợ lý AI (TickAI) & Quản lý việc hằng ngày',
           frameBadge: 'Mới · Android · iPhone',
           frameSub: 'Khung ảnh số Google Photos · Lịch iCloud · Âm lịch · Remote 4G',
-          hnMapTitle: 'Bản đồ Offline & Lộ thư Hà Nội (EN / 中文)',
-          hnMapBadge: '$14 · Payhip',
-          hnMapSub: '30 điểm ăn ngon & cà phê thật tại Hà Nội · 100% Offline HTML + KML + Thẻ gọi món',
+          hnMapTitle: 'Bản đồ Offline & Lộ thư Hà Nội v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · Payhip',
+          hnMapSub: 'v1.1 · 30 điểm thật kiểm chứng 2026 · 100% Offline HTML + KML + Thẻ gọi món',
+          hnBmcAlt: 'Cổng thanh toán quốc tế phụ ($14): Buy Me a Coffee Shop',
           secChannels: 'Hệ thống Kênh Video',
           ytSub: 'AI, Công nghệ, Phần mềm & Đời sống',
           ttSub: 'Mẹo công nghệ & AI ngắn gọn dễ làm ngay',
@@ -1549,9 +1700,10 @@
           tickSub: 'AI task bridge (TickAI) & daily task manager',
           frameBadge: 'New · Android · iPhone',
           frameSub: 'Smart Google Photos frame · iCloud Calendar · Lunar Calendar · 4G Remote',
-          hnMapTitle: 'Hanoi Offline Insider Map (EN / 中文)',
-          hnMapBadge: '$14 · Digital Kit',
-          hnMapSub: '30 real local food & coffee spots in Hanoi · 100% Offline HTML + KML + Point & Order Cards',
+          hnMapTitle: 'Hanoi Offline Insider Map v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · 2026 Verified',
+          hnMapSub: 'v1.1 · 30 Verified Spots (2026) · 100% Offline HTML + KML + Point & Order Cards',
+          hnBmcAlt: 'Alternate international checkout ($14): Buy Me a Coffee Shop',
           secChannels: 'Video Channels',
           ytSub: 'AI, Tech, Software tools & daily life',
           ttSub: 'Quick, actionable AI & tech tips',
@@ -1602,9 +1754,10 @@
           tickSub: 'AI タスク連携 (TickAI) ＆ 毎日のタスク管理',
           frameBadge: '新作 · Android · iPhone',
           frameSub: 'Google フォト対応デジタルフォトフレーム・iCloud予定・4G遠隔操作',
-          hnMapTitle: 'ハノイ オフライン現地グルメマップ (EN / 中文)',
-          hnMapBadge: '$14 · Payhip',
-          hnMapSub: '厳選ローカル店30選・完全オフラインHTML地図＋KML＋指差し注文カード',
+          hnMapTitle: 'ハノイ オフライン現地グルメマップ v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · 2026検証済',
+          hnMapSub: 'v1.1 · 厳選30スポット (2026) · 完全オフラインHTML地図＋KML＋指差し注文カード',
+          hnBmcAlt: '別の国際決済リンク ($14)：Buy Me a Coffee ショップ',
           secChannels: '動画チャンネル',
           ytSub: 'AI・テクノロジー・便利ソフト＆日常',
           ttSub: 'すぐ使えるAI＆テックの時短テクニック',
@@ -1655,9 +1808,10 @@
           tickSub: 'AI 작업 비서 (TickAI) & 일일 할 일 관리',
           frameBadge: '신규 · Android · iPhone',
           frameSub: 'Google 포토 디지털 액자 · iCloud 캘린더 · 음력 · 4G 원격 제어',
-          hnMapTitle: '하노이 오프라인 로컬 맛집 지도 (EN / 中文)',
-          hnMapBadge: '$14 · Payhip',
-          hnMapSub: '하노이 진짜 로컬 30곳 · 100% 오프라인 HTML 지도 + KML + 주문 카드',
+          hnMapTitle: '하노이 오프라인 로컬 맛집 지도 v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · 2026 검증',
+          hnMapSub: 'v1.1 · 검증된 로컬 30곳 (2026) · 100% 오프라인 HTML 지도 + KML + 주문 카드',
+          hnBmcAlt: '대체 해외 결제 ($14): Buy Me a Coffee 샵',
           secChannels: '비디오 채널',
           ytSub: 'AI, 테크, 소프트웨어 & 일상',
           ttSub: '바로 써먹는 짧은 AI & 테크 꿀팁',
@@ -1708,9 +1862,10 @@
           tickSub: 'AI 助理提醒 (TickAI) 与日常任务管理',
           frameBadge: '新品 · Android · iPhone',
           frameSub: 'Google 相册智能相框 · iCloud 日历 · 农历 · 4G 远程控制',
-          hnMapTitle: '河内离线美食攻略地图 (EN / 中文)',
-          hnMapBadge: '$14 · 立即下载',
-          hnMapSub: '30家河内本地真实小店 · 100%离线HTML地图 + KML定位 + 中英越点餐卡',
+          hnMapTitle: '河内离线美食攻略地图 v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · 2026实测',
+          hnMapSub: 'v1.1 · 30家本地实测小店 (2026) · 100%离线HTML地图 + KML定位 + 中英越点餐卡',
+          hnBmcAlt: '备用国际支付渠道 ($14)：Buy Me a Coffee 商店',
           secChannels: '视频频道',
           ytSub: 'AI、科技、实用软件与生活',
           ttSub: '简短实用的 AI 与科技小技巧',
@@ -1761,9 +1916,10 @@
           tickSub: 'Rappels IA (TickAI) & gestion des tâches quotidiennes',
           frameBadge: 'Nouveau · Android · iPhone',
           frameSub: 'Cadre photo Google Photos · Calendrier iCloud · Contrôle 4G',
-          hnMapTitle: 'Carte Hors-ligne de Hanoï (EN / 中文)',
-          hnMapBadge: '$14 · Payhip',
-          hnMapSub: '30 adresses locales authentiques · Carte HTML 100% hors-ligne + KML + Cartes commande',
+          hnMapTitle: 'Carte Hors-ligne de Hanoï v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · Vérifié 2026',
+          hnMapSub: 'v1.1 · 30 adresses vérifiées (2026) · Carte HTML hors-ligne + KML + Cartes commande',
+          hnBmcAlt: 'Paiement international alternatif ($14) : Buy Me a Coffee Shop',
           secChannels: 'Chaînes Vidéo',
           ytSub: 'IA, Tech, logiciels utiles & quotidien',
           ttSub: 'Astuces IA & tech rapides à appliquer',
@@ -1814,9 +1970,10 @@
           tickSub: 'KI-Aufgabenbrücke (TickAI) & täglicher Aufgabenplaner',
           frameBadge: 'Neu · Android · iPhone',
           frameSub: 'Google Fotos Bilderrahmen · iCloud-Kalender · 4G-Fernsteuerung',
-          hnMapTitle: 'Hanoi Offline Insider-Karte (EN / 中文)',
-          hnMapBadge: '$14 · Payhip',
-          hnMapSub: '30 echte lokale Spots in Hanoi · 100% Offline-HTML-Karte + KML + Bestellkarten',
+          hnMapTitle: 'Hanoi Offline Insider-Karte v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · 2026 geprüft',
+          hnMapSub: 'v1.1 · 30 geprüfte Spots (2026) · 100% Offline-HTML + KML + Bestellkarten',
+          hnBmcAlt: 'Alternative Zahlung ($14): Buy Me a Coffee Shop',
           secChannels: 'Videokanäle',
           ytSub: 'KI, Technik, Software-Tools & Alltag',
           ttSub: 'Kurze, sofort umsetzbare KI- & Tech-Tipps',
@@ -1867,9 +2024,10 @@
           tickSub: 'Asistente de tareas IA (TickAI) y gestor diario',
           frameBadge: 'Nuevo · Android · iPhone',
           frameSub: 'Marco digital Google Photos · Calendario iCloud · Control 4G',
-          hnMapTitle: 'Mapa Offline de Hanói (EN / 中文)',
-          hnMapBadge: '$14 · Payhip',
-          hnMapSub: '30 sitios locales reales en Hanói · Mapa HTML 100% offline + KML + Tarjetas para pedir',
+          hnMapTitle: 'Mapa Offline de Hanói v1.1 (EN / 中文)',
+          hnMapBadge: '$14 · v1.1 · Verificado 2026',
+          hnMapSub: 'v1.1 · 30 sitios verificados (2026) · Mapa HTML offline + KML + Tarjetas para pedir',
+          hnBmcAlt: 'Pago internacional alternativo ($14): Buy Me a Coffee Shop',
           secChannels: 'Canales de Video',
           ytSub: 'IA, tecnología, software útil y día a día',
           ttSub: 'Consejos rápidos de IA y tecnología',

@@ -1,0 +1,32 @@
+# Cường ThếThôi (NeoC) — Official Ecosystem Hub (`bio.cuongthethoi.com`)
+
+> Official multilingual link directory (8 languages: VI, EN, JA, KO, ZH, FR, DE, ES) for **Cường ThếThôi (NeoC)** — pharmaceutical packaging & commercial graphic designer (10+ years), practical AI workflow builder, independent software creator, and creator of **Vietnam Road** 4K POV.
+
+## Core Websites & Design Studio
+
+- [Cường ThếThôi Blog — cuongthethoi.com](https://www.cuongthethoi.com/): Practical AI, Claude/ChatGPT workflows, Windows/macOS productivity, and design guides (164+ articles since 2016).
+- [NeoCVisual Design Studio — design.cuongthethoi.com](https://design.cuongthethoi.com/?lang=en): B2B packaging & commercial ad visual design studio specializing in pharma, dietary supplements (GMP/FDA/Vietnam MOH-aligned layouts), cosmetics, and e-commerce.
+- [GitHub — cuongneo](https://github.com/cuongneo): Official open releases and source repositories.
+
+## Free, Ad-Free Software Ecosystem (by NeoC)
+
+- [KeepDriveNeo (v3.3.8)](https://keepdriveneo.cuongthethoi.com/): Free Windows & macOS desktop tool for syncing, migrating, and mounting Google Drive, OneDrive, SFTP/SSH VPS, and NAS (SMB/CIFS) with 24/7 System Tray operation.
+- [SweepNeo (v1.2.3)](https://sweepneo.cuongthethoi.com/): Safe, transparent, ad-free disk cleaner & app uninstaller for Windows and macOS (Apple Silicon & Intel).
+- [TickNeo (v2.3.3)](https://tickneo.cuongthethoi.com/): Daily task manager and AI assistant reminder bridge (`TickAI`) for Windows, macOS, and iPhone PWA.
+- [FrameNeo (v2.1.0)](https://frameneo.cuongthethoi.com/): Smart Google Photos digital photo frame app for Android 5.0+ and iPhone/iPad PWA with iCloud Calendar, Vietnamese Lunar Calendar, weather, and 4G remote control.
+
+## Digital Travel Products (Vietnam Road)
+
+- [Hanoi Offline Insider Map v1.1 — Payhip ($14)](https://payhip.com/b/O6QuL): 2026 Verified bilingual (EN / 中文) offline interactive HTML map covering 30 real local Hanoi spots, KML 2.2 GPS file, and Vietnamese Point & Order food cards. Works 100% with zero internet.
+- [Hanoi Offline Insider Map v1.1 — Buy Me a Coffee Shop ($14)](https://buymeacoffee.com/cuongthethoi/e/616468): Alternate international checkout mirror for the exact same v1.1 digital kit.
+
+## Official Channels & Support
+
+- [YouTube — Cường ThếThôi](https://www.youtube.com/@cuongthethoi): AI, tech, software demos & daily workflows.
+- [TikTok — Cường ThếThôi](https://www.tiktok.com/@cuongthethoi2568): Short AI & tech tips.
+- [YouTube — Vietnam Road](https://www.youtube.com/@VietNamRoad68): 4K Motorbike POV & real street sounds in Vietnam.
+- [Bilibili — Vietnam Road 68](https://www.bilibili.tv/vi/space/1069095402): 4K Vietnam street POV episodes for Chinese-speaking travelers.
+- [TikTok — Bàn Tròn Cơm Nhà](https://www.tiktok.com/@bantroncomnha): Daily Vietnamese home-cooked family meals.
+- [Reddit — u/NeoC2568](https://www.reddit.com/user/NeoC2568/): Indie software builder profile.
+- [Buy Me a Coffee](https://buymeacoffee.com/cuongthethoi): Support free NeoC software & guides.
+- [PayPal](https://paypal.me/cuongneo): Direct international tip jar.
