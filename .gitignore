@@ -1,0 +1,5 @@
+tests/
+backup/
+reddit-ke-hoach-*.md
+__pycache__/
+*.pyc
