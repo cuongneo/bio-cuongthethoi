@@ -10,7 +10,7 @@
 
 ## Free, Ad-Free Software Ecosystem (by NeoC)
 
-- [KeepDriveNeo (v3.3.8)](https://keepdriveneo.cuongthethoi.com/): Free Windows & macOS desktop tool for syncing, migrating, and mounting Google Drive, OneDrive, SFTP/SSH VPS, and NAS (SMB/CIFS) with 24/7 System Tray operation.
+- [KeepDriveNeo (v3.3.9)](https://keepdriveneo.cuongthethoi.com/): Free Windows & macOS desktop tool for syncing, migrating, and mounting Google Drive, OneDrive, SFTP/SSH VPS, and NAS (SMB/CIFS) with 24/7 System Tray operation, Inno Setup 6 installer, and optional 3-palette Liquid Glass UI.
 - [SweepNeo (v1.2.3)](https://sweepneo.cuongthethoi.com/): Safe, transparent, ad-free disk cleaner & app uninstaller for Windows and macOS (Apple Silicon & Intel).
 - [TickNeo (v2.3.3)](https://tickneo.cuongthethoi.com/): Daily task manager and AI assistant reminder bridge (`TickAI`) for Windows, macOS, and iPhone PWA.
 - [FrameNeo (v2.1.0)](https://frameneo.cuongthethoi.com/): Smart Google Photos digital photo frame app for Android 5.0+ and iPhone/iPad PWA with iCloud Calendar, Vietnamese Lunar Calendar, weather, and 4G remote control.
