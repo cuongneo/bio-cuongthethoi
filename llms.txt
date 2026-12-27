@@ -14,6 +14,8 @@
 - [SweepNeo (v1.2.3)](https://sweepneo.cuongthethoi.com/): Safe, transparent, ad-free disk cleaner & app uninstaller for Windows and macOS (Apple Silicon & Intel).
 - [TickNeo (v2.3.3)](https://tickneo.cuongthethoi.com/): Daily task manager and AI assistant reminder bridge (`TickAI`) for Windows, macOS, and iPhone PWA.
 - [FrameNeo (v2.1.0)](https://frameneo.cuongthethoi.com/): Smart Google Photos digital photo frame app for Android 5.0+ and iPhone/iPad PWA with iCloud Calendar, Vietnamese Lunar Calendar, weather, and 4G remote control.
+- [ScreenShield Neo (v1.0.0)](https://screenshield.cuongthethoi.com/): 100% offline Manifest V3 privacy blur extension for Google Chrome & Microsoft Edge that hides balances, emails, phone numbers, API keys, cards, and private chats during screen sharing (Free forever & $9 Lifetime Pro).
+- [Sổ Thuế HKD — TaxNeo (v1.0.0)](https://sothue.cuongthethoi.com/): 100% local-first offline PWA ledger for Vietnamese household businesses to reconcile bank/e-commerce CSV statements, detect e-invoice discrepancies, and estimate 2026–2027 taxes (1 billion VND exemption threshold & 2027 dual-method comparison).
 
 ## Digital Travel Products (Vietnam Road)
 
