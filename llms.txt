@@ -17,10 +17,14 @@
 - [ScreenShield Neo (v1.0.0)](https://screenshield.cuongthethoi.com/): 100% offline Manifest V3 privacy blur extension for Google Chrome & Microsoft Edge that hides balances, emails, phone numbers, API keys, cards, and private chats during screen sharing (Free forever & $9 Lifetime Pro).
 - [Sổ Thuế HKD — TaxNeo (v1.0.0)](https://sothue.cuongthethoi.com/): 100% local-first offline PWA ledger for Vietnamese household businesses to reconcile bank/e-commerce CSV statements, detect e-invoice discrepancies, and estimate 2026–2027 taxes (1 billion VND exemption threshold & 2027 dual-method comparison).
 
-## Digital Travel Products (Vietnam Road)
+## Digital Travel & Creator Products (Vietnam Road)
 
 - [Hanoi Offline Insider Map v1.1 — Payhip ($14)](https://payhip.com/b/O6QuL): 2026 Verified bilingual (EN / 中文) offline interactive HTML map covering 30 real local Hanoi spots, KML 2.2 GPS file, and Vietnamese Point & Order food cards. Works 100% with zero internet.
 - [Hanoi Offline Insider Map v1.1 — Buy Me a Coffee Shop ($14)](https://buymeacoffee.com/cuongthethoi/e/616468): Alternate international checkout mirror for the exact same v1.1 digital kit.
+- [DJI Osmo Action 4 D-Log M 8-LUT Pack — Payhip ($19)](https://payhip.com/b/wRO3W): 8 clean-room calibrated .cube LUTs (33-pt & 65-pt) for DJI Osmo Action 4 10-bit D-Log M daytime, twilight, rain, and night street POV color grading (EN / 中文).
+- [DJI Osmo Action 4 D-Log M 8-LUT Pack — Buy Me a Coffee Shop ($19)](https://buymeacoffee.com/cuongthethoi/e/617340): Alternate international checkout mirror for the 8-LUT Pack.
+- [Complete Hanoi Creator Bundle — Payhip ($27, Save $6)](https://payhip.com/b/6uSVR): Combined pack with the DJI Action 4 8-LUT Pack ($19) and Hanoi Offline Insider Map v1.1 ($14) (EN / 中文).
+- [Complete Hanoi Creator Bundle — Buy Me a Coffee Shop ($27, Save $6)](https://buymeacoffee.com/cuongthethoi/e/617438): Alternate international checkout mirror for the Creator Bundle.
 
 ## Official Channels & Support
 
