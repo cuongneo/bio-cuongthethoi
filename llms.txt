@@ -1,6 +1,6 @@
 # Cường ThếThôi (NeoC) — Official Ecosystem Hub (`bio.cuongthethoi.com`)
 
-> Official multilingual link directory (8 languages: VI, EN, JA, KO, ZH, FR, DE, ES) for **Cường ThếThôi (NeoC)** — pharmaceutical packaging & commercial graphic designer (10+ years), practical AI workflow builder, independent software creator, and creator of **Vietnam Road** 4K POV.
+> Official multilingual link directory (8 languages: VI, EN, JA, KO, ZH, FR, DE, ES) for **Cường ThếThôi (NeoC)** — pharmaceutical packaging & commercial graphic designer (10+ years), practical AI workflow builder, independent software creator, and creator of **Vietnam Road** 4K POV. Last updated: `2027-01-02`.
 
 ## Core Websites & Design Studio
 
@@ -8,14 +8,26 @@
 - [NeoCVisual Design Studio — design.cuongthethoi.com](https://design.cuongthethoi.com/?lang=en): B2B packaging & commercial ad visual design studio specializing in pharma, dietary supplements (GMP/FDA/Vietnam MOH-aligned layouts), cosmetics, and e-commerce.
 - [GitHub — cuongneo](https://github.com/cuongneo): Official open releases and source repositories.
 
-## Free, Ad-Free Software Ecosystem (by NeoC)
+## Software & Web Utilities Ecosystem (by NeoC)
 
-- [KeepDriveNeo (v3.3.9)](https://keepdriveneo.cuongthethoi.com/): Free Windows & macOS desktop tool for syncing, migrating, and mounting Google Drive, OneDrive, SFTP/SSH VPS, and NAS (SMB/CIFS) with 24/7 System Tray operation, Inno Setup 6 installer, and optional 3-palette Liquid Glass UI.
-- [SweepNeo (v1.2.3)](https://sweepneo.cuongthethoi.com/): Safe, transparent, ad-free disk cleaner & app uninstaller for Windows and macOS (Apple Silicon & Intel).
-- [TickNeo (v2.3.3)](https://tickneo.cuongthethoi.com/): Daily task manager and AI assistant reminder bridge (`TickAI`) for Windows, macOS, and iPhone PWA.
+- [KeepDriveNeo (v3.3.10)](https://keepdriveneo.cuongthethoi.com/): Free, ad-free Windows & macOS desktop tool for syncing, migrating, and mounting Google Drive, OneDrive, SFTP/SSH VPS, and NAS (SMB/CIFS) with 24/7 System Tray operation, Inno Setup 6 installer, optional 3-palette Liquid Glass UI, and graceful Edge/Chrome `--app` fallback on legacy Windows 10/LTSC machines missing `.NET Framework 4.8` / `WebView2`.
+  - Release: https://github.com/cuongneo/KeepDriveNeo/releases/tag/v3.3.10
+  - `KeepDriveNeo_Setup_v3.3.10.exe` (42.05 MB) SHA-256: `5554CBD50172FD1D8F7EAD62C0B96D31DEA956F96C0BF5C84B2BB628E8A18053`
+  - `KeepDriveNeo_v3.3.10_macOS_AppleSilicon.dmg` (55.98 MB) SHA-256: `C91BCC3A2B828A9BEBCFEDFF6DCD778104439FCDD5B11D2431DE882956D9712C`
+  - `KeepDriveNeo_v3.3.10_macOS_Intel.dmg` (61.82 MB) SHA-256: `9F7C4A82D50E66F7241C2DA7ADC7BBE6ACCB3FA9CA3F18C35DFB92FDB520D0AB`
+- [SweepNeo (v1.2.3)](https://sweepneo.cuongthethoi.com/): Safe, transparent, ad-free disk cleaner & app uninstaller for Windows and macOS (Apple Silicon & Intel) — 0% registry cleaner, 100% Trash by default, Inno Setup 6 installer.
+- [TickNeo (v2.4.1)](https://tickneo.cuongthethoi.com/): Daily task manager and AI assistant reminder bridge (`TickAI`) for Windows, macOS, and iPhone PWA with direct `Ctrl+V` / drag-and-drop image & file attachments on parent tasks and subtasks, E2E AES-256-GCM Secret Gist sync, and Inno Setup 6 installer.
+  - Release: https://github.com/cuongneo/TickNeo/releases/tag/v2.4.1
+  - `TickNeo_Setup_v2.4.1.exe` (33.31 MB) SHA-256: `D34E9F00BC7C9B6B1236AB7AB9791449BE87DB6747DF5611E6E6CF14F7AA471C`
+  - `TickNeo_v2.4.1_macOS_AppleSilicon.dmg` (31.54 MB) SHA-256: `26A971CFCA434CE8672438E636ABFF5A0BB33A3FA69AB1EE70E3AE59A4229126`
+  - `TickNeo_v2.4.1_macOS_Intel.dmg` (31.53 MB) SHA-256: `77F5F7F182ED2BD79699E1CF567B3846BEEA9442C6C45AA48D2EC0488624C65F`
 - [FrameNeo (v2.1.0)](https://frameneo.cuongthethoi.com/): Smart Google Photos digital photo frame app for Android 5.0+ and iPhone/iPad PWA with iCloud Calendar, Vietnamese Lunar Calendar, weather, and 4G remote control.
 - [ScreenShield Neo (v1.0.0)](https://screenshield.cuongthethoi.com/): 100% offline Manifest V3 privacy blur extension for Google Chrome & Microsoft Edge that hides balances, emails, phone numbers, API keys, cards, and private chats during screen sharing (Free forever & $9 Lifetime Pro).
-- [Sổ Thuế HKD — TaxNeo (v1.0.0)](https://sothue.cuongthethoi.com/): 100% local-first offline PWA ledger for Vietnamese household businesses to reconcile bank/e-commerce CSV statements, detect e-invoice discrepancies, and estimate 2026–2027 taxes (1 billion VND exemption threshold & 2027 dual-method comparison).
+  - Chrome Web Store: https://chromewebstore.google.com/detail/screenshield-neo-%E2%80%94-privac/ofjdkjmdingoeffnjfnikmiampehffba
+  - Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/kblmmpkkejngllikhjbnkaijilljonbe
+  - Pro Lifetime ($9 one-time): [Payhip](https://payhip.com/b/GKmRd) · [Buy Me a Coffee](https://buymeacoffee.com/cuongthethoi/e/617430) · [Polar.sh](https://buy.polar.sh/polar_cl_tel9yTZ5RaqKQgf0I06aQJ8vfuAsCOJAPCAvk1k7I7F)
+- [Sổ Thuế HKD — TaxNeo (v1.0.0)](https://sothue.cuongthethoi.com/): 100% local-first offline PWA ledger for Vietnamese household businesses to reconcile bank/e-commerce CSV statements, detect e-invoice discrepancies, export `S1a-HKD` / `S2a-HKD`, and estimate 2026–2027 taxes (1 billion VND exemption threshold & 2027 dual-method comparison).
+  - Pricing tiers: **0đ** (Free forever) · **199.000đ** (Hộ KD / Shop Sàn Pro lifetime) · **990.000đ** (Đại Lý Kế Toán lifetime).
 
 ## Digital Travel & Creator Products (Vietnam Road)
 

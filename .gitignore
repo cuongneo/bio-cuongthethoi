@@ -1,6 +1,7 @@
 tests/
 backup/
 reddit-ke-hoach-*.md
+launch-kit-*.md
 context.md
 __pycache__/
 *.pyc
